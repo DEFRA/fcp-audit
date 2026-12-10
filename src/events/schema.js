@@ -22,11 +22,16 @@ const schema = Joi.object({
     }).default({})
   }).allow(null),
   audit: Joi.object({
-    entities: Joi.array().items(Joi.object({
-      entity: Joi.string().lowercase().max(120).required(),
-      action: Joi.string().lowercase().max(120).required(),
-      entityid: Joi.string().max(120).allow('')
-    })).min(1).required(),
+    entities: Joi.array()
+      .items(
+        Joi.object({
+          entity: Joi.string().lowercase().max(120).required(),
+          action: Joi.string().lowercase().max(120).required(),
+          entityid: Joi.string().max(120).allow('')
+        })
+      )
+      .min(1)
+      .required(),
     accounts: Joi.object({
       sbi: accountId,
       frn: accountId,
@@ -39,13 +44,16 @@ const schema = Joi.object({
     status: Joi.string().max(120).allow(''),
     details: Joi.object().default({})
   }).allow(null)
-}).required().custom((value, helpers) => {
-  if ((!value.audit || value.audit === null) && (!value.security || value.security === null)) {
-    return helpers.error('object.missingAuditOrSecurity')
-  }
-  return value
-}).messages({
-  'object.missingAuditOrSecurity': 'at least one of "audit" or "security" must be provided'
 })
+  .required()
+  .custom((value, helpers) => {
+    if ((!value.audit || value.audit === null) && (!value.security || value.security === null)) {
+      return helpers.error('object.missingAuditOrSecurity')
+    }
+    return value
+  })
+  .messages({
+    'object.missingAuditOrSecurity': 'at least one of "audit" or "security" must be provided'
+  })
 
 export default schema

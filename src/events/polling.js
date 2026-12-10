@@ -11,13 +11,13 @@ let currentBackOff = DEFAULT_BACK_OFF
 
 // Jitter function to add randomness to back-off intervals to avoid thundering herd problem
 const JITTER_FACTOR = 0.2 // Jitter range ±10%
-const jitter = ms => Math.round(ms * (1 + JITTER_FACTOR * (Math.random() - 0.5)))
+const jitter = (ms) => Math.round(ms * (1 + JITTER_FACTOR * (Math.random() - 0.5)))
 
 let processing = false
 let pollTimeout = null
 let enabled = false
 
-export function startPolling () {
+export function startPolling() {
   if (enabled) {
     return
   }
@@ -27,7 +27,7 @@ export function startPolling () {
   pollForEvents()
 }
 
-export function stopPolling () {
+export function stopPolling() {
   if (!enabled) {
     return
   }
@@ -42,7 +42,7 @@ export function stopPolling () {
   logger.info('Event polling stopped')
 }
 
-export async function pollForEvents () {
+export async function pollForEvents() {
   if (processing || !enabled) {
     return
   }

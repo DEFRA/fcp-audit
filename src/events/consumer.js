@@ -9,10 +9,10 @@ const receiveParams = {
   QueueUrl: sqs.queueUrl,
   MaxNumberOfMessages: 10,
   WaitTimeSeconds: 10,
-  MessageSystemAttributeNames: ['SentTimestamp'],
+  MessageSystemAttributeNames: ['SentTimestamp']
 }
 
-export async function consumeEvents () {
+export async function consumeEvents() {
   const { Messages } = await sqsClient.send(new ReceiveMessageCommand(receiveParams))
 
   if (Array.isArray(Messages) && Messages.length > 0) {
@@ -25,10 +25,12 @@ export async function consumeEvents () {
     }
 
     if (processedEvents.length > 0) {
-      await sqsClient.send(new DeleteMessageBatchCommand({
-        QueueUrl: sqs.queueUrl,
-        Entries: processedEvents
-      }))
+      await sqsClient.send(
+        new DeleteMessageBatchCommand({
+          QueueUrl: sqs.queueUrl,
+          Entries: processedEvents
+        })
+      )
     }
     return true
   }

@@ -18,11 +18,13 @@ export const healthCheck = async () => {
       ip: '127.0.0.1',
       user: 'startup-healthcheck',
       audit: {
-        entities: [{
-          entity: 'audit',
-          action: 'created',
-          entityid: STARTUP_ENTITY_ID
-        }],
+        entities: [
+          {
+            entity: 'audit',
+            action: 'created',
+            entityid: STARTUP_ENTITY_ID
+          }
+        ],
         status: 'success'
       }
     }

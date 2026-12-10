@@ -18,7 +18,17 @@ services:
       # Fetch the Entra JWKS keys through squid itself, so the proxy is only healthy once it
       # can reach the endpoint the service needs. A host without internet access fails here,
       # before the service starts, rather than as a less obvious service startup failure.
-      test: ['CMD', 'curl', '--proxy', 'http://localhost:3128', '-fsS', '-o', '/dev/null', 'https://login.microsoftonline.com/common/discovery/v2.0/keys']
+      test:
+        [
+          'CMD',
+          'curl',
+          '--proxy',
+          'http://localhost:3128',
+          '-fsS',
+          '-o',
+          '/dev/null',
+          'https://login.microsoftonline.com/common/discovery/v2.0/keys'
+        ]
       interval: 3s
       timeout: 5s
       retries: 10

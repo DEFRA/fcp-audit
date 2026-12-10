@@ -29,10 +29,10 @@ export const getClientIp = (xForwardedFor) => {
  * @param {string | undefined | null} raw
  * @returns {string}
  */
-function sanitiseIp (raw) {
+function sanitiseIp(raw) {
   if (!raw) {
-    // The Audit IP field must not be null, so even if we can't determine an IP address, at least return an
-    // empty string
+    // The Audit IP field must not be null, so even if we can't determine an IP address,
+    // at least return an empty string
     return ''
   }
   let ip = raw.split(',')[0].trim().split('%')[0]
@@ -48,7 +48,7 @@ function sanitiseIp (raw) {
  * @param request the request
  * @returns {string} the IP address
  */
-export function getEndUserIpAddress (request) {
+export function getEndUserIpAddress(request) {
   const raw = getClientIp(request.headers['x-forwarded-for']) || request.info.remoteAddress
   return sanitiseIp(raw)
 }

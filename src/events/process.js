@@ -7,16 +7,14 @@ import { sentToSoc } from './soc.js'
 
 const logger = createLogger()
 
-function eventToLogContext (messageId, event) {
+function eventToLogContext(messageId, event) {
   return {
     event: {
       reference: messageId,
       ...(event.datetime ? { created: event.datetime } : {}),
       ...(event.environment ? { category: event.environment } : {})
     },
-    ...(event.correlationid
-      ? { labels: { CorrelationId: event.correlationid } }
-      : {}),
+    ...(event.correlationid ? { labels: { CorrelationId: event.correlationid } } : {}),
     ...(event.application || event.component
       ? {
           tenant: {
@@ -28,7 +26,7 @@ function eventToLogContext (messageId, event) {
   }
 }
 
-export async function processEvent (rawEvent) {
+export async function processEvent(rawEvent) {
   const { MessageId, Attributes } = rawEvent
 
   const childLogger = logger.child({ event: { reference: MessageId } })
@@ -43,7 +41,10 @@ export async function processEvent (rawEvent) {
     if (auditEvent) {
       let sentTimestamp = Attributes?.SentTimestamp
       if (!sentTimestamp) {
-        childLogger.error({}, 'Unable to determine SQS SentTimestamp for message, falling back to current time for audit id generation')
+        childLogger.error(
+          {},
+          'Unable to determine SQS SentTimestamp for message, falling back to current time for audit id generation'
+        )
         sentTimestamp = Date.now()
       }
       await saveEvent(auditEvent, { messageId: MessageId, sentTimestamp })

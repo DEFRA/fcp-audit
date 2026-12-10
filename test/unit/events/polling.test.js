@@ -109,7 +109,8 @@ describe('Polling', () => {
 
       expect(mockConsumeEvents).toHaveBeenCalled()
       expect(setTimeoutSpy).toHaveBeenCalledWith(pollingModule.pollForEvents, expect.any(Number))
-      // Should be doubled from DEFAULT_BACK_OFF (1000ms -> 2000ms) with jitter, so ~1800-2200ms range
+      // Should be doubled from DEFAULT_BACK_OFF (1000ms -> 2000ms) with jitter,
+      // so ~1800-2200ms range
       const timeoutValue = setTimeoutSpy.mock.calls[0][1]
       expect(timeoutValue).toBeGreaterThanOrEqual(1800)
       expect(timeoutValue).toBeLessThanOrEqual(2200)
@@ -141,7 +142,9 @@ describe('Polling', () => {
 
     test('should prevent concurrent polling with inFlight guard', async () => {
       let resolveFirst
-      const firstCall = new Promise(resolve => { resolveFirst = resolve })
+      const firstCall = new Promise((resolve) => {
+        resolveFirst = resolve
+      })
       mockConsumeEvents.mockReturnValueOnce(firstCall)
 
       pollingModule.startPolling()

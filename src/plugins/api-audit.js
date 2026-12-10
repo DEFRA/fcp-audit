@@ -51,18 +51,16 @@ export const getPublisherConfig = () => ({
   generateCorrelationId: true
 })
 
-function shouldAudit (request) {
+function shouldAudit(request) {
   return Boolean(request.route.settings.plugins.apiAudit)
 }
 
-function getAuditStatus (request) {
+function getAuditStatus(request) {
   const response = request.response
-  return response.isBoom || response.statusCode >= HTTP_STATUS_BAD_REQUEST
-    ? 'failure'
-    : 'success'
+  return response.isBoom || response.statusCode >= HTTP_STATUS_BAD_REQUEST ? 'failure' : 'success'
 }
 
-function getErrorDetails (response) {
+function getErrorDetails(response) {
   if (response.isBoom) {
     const { statusCode, error, message } = response.output.payload
     return { statusCode, error, message }
@@ -71,12 +69,12 @@ function getErrorDetails (response) {
   return { statusCode: response.statusCode }
 }
 
-function getAuditUser (request) {
+function getAuditUser(request) {
   const userId = request.headers['x-audit-user-id']
   return userId ? `AAD/${userId}` : undefined
 }
 
-async function publishApiAuditEvent (request, status) {
+async function publishApiAuditEvent(request, status) {
   const { action, entity = DEFAULT_ENTITY } = request.route.settings.plugins.apiAudit
   const traceId = request.app.traceId
 

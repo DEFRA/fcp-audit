@@ -16,10 +16,12 @@ export const healthCheck = async () => {
     logger.info(`Connecting to SQS queue ${queueUrl}`)
 
     // Reads metadata only, so no messages are received or hidden from the poller
-    await sqsClient.send(new GetQueueAttributesCommand({
-      QueueUrl: queueUrl,
-      AttributeNames: ['QueueArn']
-    }))
+    await sqsClient.send(
+      new GetQueueAttributesCommand({
+        QueueUrl: queueUrl,
+        AttributeNames: ['QueueArn']
+      })
+    )
 
     logger.info('SUCCESS: Connected to SQS queue')
   } catch (err) {

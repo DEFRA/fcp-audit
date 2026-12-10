@@ -1,4 +1,4 @@
-export function parseEvent (event) {
+export function parseEvent(event) {
   const parsedBody = JSON.parse(event.Body)
 
   // Events sent via SNS typically have an additional envelope wrapper
@@ -11,7 +11,7 @@ export function parseEvent (event) {
   return convertKeysToLowercase(parsedBody)
 }
 
-function convertKeysToLowercase (obj) {
+function convertKeysToLowercase(obj) {
   if (Array.isArray(obj)) {
     return obj.map(convertKeysToLowercase)
   }

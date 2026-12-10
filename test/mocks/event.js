@@ -18,9 +18,7 @@ export const event = {
     }
   },
   audit: {
-    entities: [
-      { entity: 'application', action: 'created', entityid: 'APP-79389915' }
-    ],
+    entities: [{ entity: 'application', action: 'created', entityid: 'APP-79389915' }],
     accounts: {
       sbi: '123456789'
     },
@@ -42,9 +40,7 @@ export const auditEvent = {
   component: 'fcp-audit',
   ip: '192.168.1.100',
   audit: {
-    entities: [
-      { entity: 'application', action: 'created', entityid: 'APP-79389915' }
-    ],
+    entities: [{ entity: 'application', action: 'created', entityid: 'APP-79389915' }],
     accounts: {
       sbi: '123456789'
     },

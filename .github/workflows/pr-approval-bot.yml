@@ -19,4 +19,3 @@ jobs:
             Before merging, ensure to include `#patch` or `#major` in the commit message if required.  
             Minor version are by default automatically bumped.  
             Full details are available in the [CDP documentation](https://portal.cdp-int.defra.cloud/documentation/how-to/microservices.md?q=bump%20a%20either%20the%20major%20or%20patch%20version%2C%20push%20a%20commit%20with#versioning-your-microservice).
-            

@@ -20,7 +20,7 @@ import { apiAudit } from './plugins/api-audit.js'
 import { polling } from './common/helpers/polling.js'
 import { runHealthChecks } from './common/helpers/health/index.js'
 
-async function createServer () {
+async function createServer() {
   setupProxy()
   const server = Hapi.server({
     host: config.get('host'),
@@ -55,26 +55,14 @@ async function createServer () {
 
   await server.register(swagger)
 
-  await server.register(Apiv) // Register Apiv independent of router to ensure it captures all routes
+  // Register Apiv independent of router to ensure it captures all routes
+  await server.register(Apiv)
 
-  await server.register([
-    Jwt,
-    auth,
-    requestLogger,
-    requestTracing,
-    secureContext,
-  ])
+  await server.register([Jwt, auth, requestLogger, requestTracing, secureContext])
 
   await runHealthChecks()
 
-  await server.register([
-    pulse,
-    mongoDb,
-    router,
-    mongoTimeout,
-    apiAudit,
-    polling
-  ])
+  await server.register([pulse, mongoDb, router, mongoTimeout, apiAudit, polling])
 
   return server
 }

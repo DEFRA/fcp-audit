@@ -5,20 +5,34 @@ import { getSummary } from '../events/summary.js'
 import { searchEvents, ALLOWED_FIELDS, CUSTOM_FIELD_PATTERN } from '../events/search.js'
 import { getDownloadStream } from '../events/download.js'
 
+const MAX_PAGE_SIZE = 100
+const DEFAULT_PAGE_SIZE = 20
+const MAX_FIELD_LENGTH = 120
+const MAX_VALUE_LENGTH = 500
+const MAX_CONDITIONS = 20
+
 const paginationSchema = {
   page: Joi.number().integer().min(1).default(1).description('The page number for pagination'),
-  pageSize: Joi.number().integer().min(1).max(100).default(20).description('The number of items per page for pagination')
+  pageSize: Joi.number()
+    .integer()
+    .min(1)
+    .max(MAX_PAGE_SIZE)
+    .default(DEFAULT_PAGE_SIZE)
+    .description('The number of items per page for pagination')
 }
 
 const conditionItemSchema = Joi.object({
-  field: Joi.string().max(120).custom((value, helpers) => {
-    if (!ALLOWED_FIELDS.has(value) && !CUSTOM_FIELD_PATTERN.test(value)) {
-      return helpers.error('any.invalid')
-    }
-    return value
-  }).required(),
+  field: Joi.string()
+    .max(MAX_FIELD_LENGTH)
+    .custom((value, helpers) => {
+      if (!ALLOWED_FIELDS.has(value) && !CUSTOM_FIELD_PATTERN.test(value)) {
+        return helpers.error('any.invalid')
+      }
+      return value
+    })
+    .required(),
   operator: Joi.string().valid('eq', 'ne', 'lt', 'gt', 'contains', 'notContains').required(),
-  value: Joi.string().min(1).max(500).required()
+  value: Joi.string().min(1).max(MAX_VALUE_LENGTH).required()
 })
 
 const api = [
@@ -78,18 +92,24 @@ const api = [
       },
       validate: {
         query: {
-          conditions: Joi.array().items(
-            conditionItemSchema
-          ).max(20).custom((conditions, helpers) => {
-            const entitySubFields = ['audit.entities.entity', 'audit.entities.action', 'audit.entities.entityid']
-            for (const subField of entitySubFields) {
-              const count = conditions.filter(c => c.field === subField).length
-              if (count > 1) {
-                return helpers.error('any.invalid')
+          conditions: Joi.array()
+            .items(conditionItemSchema)
+            .max(MAX_CONDITIONS)
+            .custom((conditions, helpers) => {
+              const entitySubFields = [
+                'audit.entities.entity',
+                'audit.entities.action',
+                'audit.entities.entityid'
+              ]
+              for (const subField of entitySubFields) {
+                const count = conditions.filter((c) => c.field === subField).length
+                if (count > 1) {
+                  return helpers.error('any.invalid')
+                }
               }
-            }
-            return conditions
-          }).optional(),
+              return conditions
+            })
+            .optional(),
           ...paginationSchema
         }
       }
@@ -117,16 +137,15 @@ const api = [
       },
       validate: {
         query: {
-          conditions: Joi.array().items(
-            conditionItemSchema
-          ).max(20).optional()
+          conditions: Joi.array().items(conditionItemSchema).max(MAX_CONDITIONS).optional()
         }
       }
     },
     handler: (request, h) => {
       const { conditions = [] } = request.query
       const stream = getDownloadStream(conditions)
-      return h.response(stream)
+      return h
+        .response(stream)
         .type('text/csv')
         .header('Content-Disposition', 'attachment; filename="audit-events.csv"')
     }

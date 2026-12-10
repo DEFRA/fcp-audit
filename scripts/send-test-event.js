@@ -33,9 +33,7 @@ const APP_COMPONENTS = [
   },
   {
     application: 'Data Access Layer',
-    components: [
-      'fcp-dal-api'
-    ]
+    components: ['fcp-dal-api']
   },
   {
     application: 'Grants Platform',
@@ -52,9 +50,40 @@ const APP_COMPONENTS = [
 ]
 
 const ENTITY_ACTIONS = {
-  application: ['created', 'read', 'updated', 'deleted', 'submitted', 'accepted', 'rejected', 'withdrawn'],
-  agreement: ['created', 'read', 'updated', 'deleted', 'submitted', 'accepted', 'rejected', 'withdrawn'],
-  payment: ['created', 'read', 'updated', 'deleted', 'enriched', 'processed', 'submitted', 'acknowledged', 'settled', 'held', 'unheld', 'cancelled'],
+  application: [
+    'created',
+    'read',
+    'updated',
+    'deleted',
+    'submitted',
+    'accepted',
+    'rejected',
+    'withdrawn'
+  ],
+  agreement: [
+    'created',
+    'read',
+    'updated',
+    'deleted',
+    'submitted',
+    'accepted',
+    'rejected',
+    'withdrawn'
+  ],
+  payment: [
+    'created',
+    'read',
+    'updated',
+    'deleted',
+    'enriched',
+    'processed',
+    'submitted',
+    'acknowledged',
+    'settled',
+    'held',
+    'unheld',
+    'cancelled'
+  ],
   settlement: ['created', 'read', 'updated', 'deleted'],
   document: ['created', 'read', 'updated', 'deleted', 'downloaded'],
   person: ['created', 'read', 'updated', 'deleted', 'locked'],
@@ -117,9 +146,7 @@ const buildAuditDetails = () => {
 const buildAuditObject = (rand) => {
   if (!rand) {
     return {
-      entities: [
-        { entity: 'application', action: 'created', entityid: 'APP-1234567890' }
-      ],
+      entities: [{ entity: 'application', action: 'created', entityid: 'APP-1234567890' }], //sfd-id-check: allow
       accounts: { sbi: '123456789' },
       status: 'success'
     }
@@ -190,12 +217,9 @@ const buildEvent = (mode, rand) => {
     application,
     component,
     ip,
-    audit: (resolvedMode === 'audit' || resolvedMode === 'both')
-      ? buildAuditObject(rand)
-      : null,
-    security: (resolvedMode === 'security' || resolvedMode === 'both')
-      ? buildSecurityObject(rand)
-      : null
+    audit: resolvedMode === 'audit' || resolvedMode === 'both' ? buildAuditObject(rand) : null,
+    security:
+      resolvedMode === 'security' || resolvedMode === 'both' ? buildSecurityObject(rand) : null
   }
 }
 
@@ -233,9 +257,8 @@ if (isAuditOnly) {
 }
 
 const eventsIdx = args.indexOf('--events')
-const eventCount = eventsIdx !== -1 && args[eventsIdx + 1]
-  ? Number.parseInt(args[eventsIdx + 1], 10)
-  : 1
+const eventCount =
+  eventsIdx !== -1 && args[eventsIdx + 1] ? Number.parseInt(args[eventsIdx + 1], 10) : 1
 
 if (Number.isNaN(eventCount) || eventCount < 1) {
   console.error('✗ --events requires a positive integer')
@@ -261,7 +284,9 @@ for (let i = 0; i < eventCount; i++) {
       console.log(`    audit entities: ${entities}`)
     }
     if (event.security) {
-      console.log(`    security pmccode: ${event.security.pmccode} priority: ${event.security.priority}`)
+      console.log(
+        `    security pmccode: ${event.security.pmccode} priority: ${event.security.priority}`
+      )
     }
   } catch (error) {
     console.error(`✗ [${i + 1}/${eventCount}] Failed: ${error.message}`)

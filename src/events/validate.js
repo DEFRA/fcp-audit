@@ -1,6 +1,6 @@
 import schema from './schema.js'
 
-export async function validateEvent (event) {
+export async function validateEvent(event) {
   const validationResult = schema.validate(event, { abortEarly: false, allowUnknown: true })
 
   if (validationResult.error) {

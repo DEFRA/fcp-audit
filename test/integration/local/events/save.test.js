@@ -1,12 +1,19 @@
 import { describe, beforeEach, beforeAll, afterAll, test, expect } from 'vitest'
-import { createMongoDbConnection, closeMongoDbConnection, getMongoDb } from '../../../../src/common/helpers/mongodb.js'
+import {
+  createMongoDbConnection,
+  closeMongoDbConnection,
+  getMongoDb
+} from '../../../../src/common/helpers/mongodb.js'
 import { config } from '../../../../src/config/config.js'
 import { saveEvent, generateAuditId } from '../../../../src/events/save.js'
 import { clearAllCollections } from '../../../helpers/mongo.js'
 import { auditEvent as auditEventPayload } from '../../../mocks/event.js'
 
 const auditEvent = structuredClone(auditEventPayload)
-const messageContext = { messageId: 'e66d78f5-a58d-46f6-a9b4-f8c90e99b6dc', sentTimestamp: '1764593501381' }
+const messageContext = {
+  messageId: 'e66d78f5-a58d-46f6-a9b4-f8c90e99b6dc',
+  sentTimestamp: '1764593501381'
+}
 
 const auditEvent2 = structuredClone({
   ...auditEventPayload,
@@ -16,9 +23,7 @@ const auditEvent2 = structuredClone({
   ip: '192.168.1.101',
   audit: {
     ...auditEventPayload.audit,
-    entities: [
-      { entity: 'person', action: 'updated', entityid: '1234567890' }
-    ],
+    entities: [{ entity: 'person', action: 'updated', entityid: '1234567890' }], // sfd-id-check: allow
     accounts: {
       crn: '1234567890'
     },
@@ -27,7 +32,10 @@ const auditEvent2 = structuredClone({
     }
   }
 })
-const messageContext2 = { messageId: 'f77e89c6-b69e-47c7-b0c5-c9d91f00c7ed', sentTimestamp: '1764597101381' }
+const messageContext2 = {
+  messageId: 'f77e89c6-b69e-47c7-b0c5-c9d91f00c7ed',
+  sentTimestamp: '1764597101381'
+}
 
 let collections
 
@@ -88,7 +96,8 @@ describe('saveEvent', () => {
   test('should not update existing audit event when the same SQS message is redelivered', async () => {
     await saveEvent(auditEvent, messageContext)
 
-    // Attempt to save the same SQS message again (e.g. after a visibility timeout requeue) with modified data
+    // Attempt to save the same SQS message again (e.g. after a visibility timeout requeue)
+    // with modified data
     const duplicateEvent = {
       ...auditEvent,
       audit: {

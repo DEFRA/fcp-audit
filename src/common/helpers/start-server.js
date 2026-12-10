@@ -3,7 +3,7 @@ import { config } from '../../config/config.js'
 import { createServer } from '../../server.js'
 import { createLogger } from './logging/logger.js'
 
-async function startServer () {
+async function startServer() {
   let server
 
   try {
@@ -11,9 +11,7 @@ async function startServer () {
     await server.start()
 
     server.logger.info('Server started successfully')
-    server.logger.info(
-      `Access your backend on http://localhost:${config.get('port')}`
-    )
+    server.logger.info(`Access your backend on http://localhost:${config.get('port')}`)
   } catch (err) {
     const logger = createLogger()
     logger.info('Server failed to start')

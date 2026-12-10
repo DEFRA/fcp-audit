@@ -1,5 +1,9 @@
 import { describe, beforeEach, beforeAll, afterAll, test, expect } from 'vitest'
-import { createMongoDbConnection, closeMongoDbConnection, getMongoDb } from '../../../../src/common/helpers/mongodb.js'
+import {
+  createMongoDbConnection,
+  closeMongoDbConnection,
+  getMongoDb
+} from '../../../../src/common/helpers/mongodb.js'
 import { config } from '../../../../src/config/config.js'
 import { getSummary } from '../../../../src/events/summary.js'
 import { clearAllCollections } from '../../../helpers/mongo.js'
@@ -74,7 +78,7 @@ describe('getSummary', () => {
     expect(result.applications[0].application).toBe('FCP001')
     expect(result.applications[0].total).toBe(2)
     expect(result.applications[0].components).toHaveLength(2)
-    expect(result.applications[0].components.every(c => c.total === 1)).toBe(true)
+    expect(result.applications[0].components.every((c) => c.total === 1)).toBe(true)
   })
 
   test('two events different applications returns two application entries each with total 1', async () => {

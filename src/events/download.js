@@ -5,7 +5,7 @@ import { buildConditionsQuery } from './search.js'
 
 const maxTimeMS = config.get('mongo.maxTimeMS')
 
-function flattenObject (obj, prefix = '') {
+function flattenObject(obj, prefix = '') {
   const result = {}
 
   for (const [key, value] of Object.entries(obj)) {
@@ -21,7 +21,7 @@ function flattenObject (obj, prefix = '') {
   return result
 }
 
-function csvEscape (value) {
+function csvEscape(value) {
   if (value === null || value === undefined) {
     return ''
   }
@@ -40,11 +40,11 @@ class CsvTransform extends Transform {
   #seen = new Set()
   #docs = []
 
-  constructor () {
+  constructor() {
     super({ writableObjectMode: true })
   }
 
-  _transform (doc, _encoding, callback) {
+  _transform(doc, _encoding, callback) {
     try {
       const flat = flattenObject(doc)
 
@@ -62,7 +62,7 @@ class CsvTransform extends Transform {
     }
   }
 
-  _flush (callback) {
+  _flush(callback) {
     try {
       if (this.#docs.length === 0) {
         callback()
@@ -82,7 +82,7 @@ class CsvTransform extends Transform {
   }
 }
 
-export function getDownloadStream (conditions = []) {
+export function getDownloadStream(conditions = []) {
   const { collections } = getMongoDb()
   const { audit: auditCollection } = collections
 
@@ -96,7 +96,10 @@ export function getDownloadStream (conditions = []) {
   })
 
   const transform = new CsvTransform()
-  cursor.stream().on('error', (err) => transform.destroy(err)).pipe(transform)
+  cursor
+    .stream()
+    .on('error', (err) => transform.destroy(err))
+    .pipe(transform)
 
   return transform
 }

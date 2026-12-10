@@ -11,7 +11,7 @@ info:
     All property names in the event payload should ideally be lowercase. The service will
     automatically convert all property names to lowercase on receipt, so camelCase or mixed-case
     keys will be accepted but lowercase is the preferred convention.
-    
+
     For detailed documentation, see: https://eaflood.atlassian.net/wiki/spaces/FDM/pages/6241288852/Publishing+Audit+events
   license:
     name: Open Government Licence v3.0
@@ -210,10 +210,10 @@ components:
           maxLength: 10
           description: |
             Version of SOC event schema the event conforms to. This can be taken from the AsyncAPI spec document.
-            
+
             Until version 1.0.0 is published, the schema should be considered a volatile work in progress.
             The Audit service will only support the latest version.
-          example: "0.1.0"
+          example: '0.1.0'
         application:
           type: string
           maxLength: 30
@@ -233,7 +233,7 @@ components:
           nullable: true
           description: |
             Object containing security event data. If present, event data will be sent to SOC.
-            
+
             At least one of security or audit must be provided.
           required:
             - pmccode
@@ -249,7 +249,7 @@ components:
           nullable: true
           description: |
             Object containing audit data. If present, data will be persisted within the Audit service for future analysis.
-            
+
             At least one of security or audit must be provided.
           required:
             - entities
@@ -306,7 +306,7 @@ components:
       maxLength: 50
       description: |
         How event can be traced across user journey.
-        
+
         For transactions end to end hosted on CDP, this should be the value of the x-cdp-request-id HTTP header.
 
         Where the request involves an asynchronous API such as SQS, the provider service should ensure this value
@@ -362,7 +362,7 @@ components:
       maxLength: 4
       description: |
         SOC event code most relevant to event. Should be 4 digits.
-        
+
         If dashes are provided (e.g., 02-01), the Audit service will automatically remove them before they are sent to the SOC.
         See SOC documentation for full list of existing event codes.
       example: '0201'
@@ -377,7 +377,7 @@ components:
         - 0 = normal event
         - 5 = unusual event
         - 9 = exception event
-        
+
         If not provided, will default to 0.
       example: 0
 
@@ -385,7 +385,7 @@ components:
       type: object
       description: |
         Object containing context-specific security details.
-        
+
         All properties are optional. Defaults to empty object if not provided.
       properties:
         transactioncode:
@@ -495,7 +495,7 @@ components:
         Status of event. Typically one of:
         - success
         - failure
-        
+
         However, any string value up to 120 characters is accepted.
       example: success
 
@@ -503,7 +503,7 @@ components:
       type: object
       description: |
         Object containing context specific additional auditing data to be queried (e.g., caseid for CRM case IDs).
-        
+
         This is a flexible object that accepts any additional properties.
         Defaults to empty object if not provided.
       additionalProperties: true

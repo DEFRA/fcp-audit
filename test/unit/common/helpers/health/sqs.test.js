@@ -55,10 +55,7 @@ describe('sqs health check', () => {
       await expect(healthCheck()).rejects.toThrow('AWS_SQS_QUEUE_URL is not set')
 
       expect(mockSend).not.toHaveBeenCalled()
-      expect(mockLogError).toHaveBeenCalledWith(
-        expect.any(Error),
-        'Error connecting to SQS queue'
-      )
+      expect(mockLogError).toHaveBeenCalledWith(expect.any(Error), 'Error connecting to SQS queue')
     }
   )
 

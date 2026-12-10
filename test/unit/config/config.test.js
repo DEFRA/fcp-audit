@@ -25,7 +25,8 @@ describe('config', () => {
     process.env.TRACING_HEADER = 'x-custom-trace-id'
     process.env.AUTH_ENABLED = 'false'
     process.env.AUTH_TENANT_ID = 'test-tenant-123'
-    process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-123456789012,87654321-4321-4321-4321-210987654321'
+    process.env.AUTH_ALLOWED_GROUP_IDS =
+      '12345678-1234-1234-1234-123456789012,87654321-4321-4321-4321-210987654321'
   })
 
   afterAll(() => {
@@ -175,41 +176,52 @@ describe('config', () => {
 
   test('should throw error if no proxy not provided in a CDP environment', async () => {
     delete process.env.NO_PROXY
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('proxy.noProxy')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'proxy.noProxy'
+    )
   })
 
   test('should throw error if https proxy not provided in a CDP environment', async () => {
     delete process.env.HTTPS_PROXY
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('proxy.httpsProxy')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'proxy.httpsProxy'
+    )
   })
 
   test('should throw error if native proxy support not enabled in a CDP environment', async () => {
     delete process.env.NODE_USE_ENV_PROXY
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('proxy.useEnvProxy')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'proxy.useEnvProxy'
+    )
   })
 
   test('should throw error if native proxy support set to a value Node.js ignores', async () => {
     process.env.NODE_USE_ENV_PROXY = 'true'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('proxy.useEnvProxy')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'proxy.useEnvProxy'
+    )
   })
 
   test.each([
     ['not set', undefined],
     ['local', 'local']
-  ])('should allow proxy settings to be omitted when environment is %s', async (_name, environment) => {
-    if (environment) {
-      process.env.ENVIRONMENT = environment
-    } else {
-      delete process.env.ENVIRONMENT
+  ])(
+    'should allow proxy settings to be omitted when environment is %s',
+    async (_name, environment) => {
+      if (environment) {
+        process.env.ENVIRONMENT = environment
+      } else {
+        delete process.env.ENVIRONMENT
+      }
+      delete process.env.HTTPS_PROXY
+      delete process.env.NODE_USE_ENV_PROXY
+      delete process.env.NO_PROXY
+      const { config } = await import('../../../src/config/config.js')
+      expect(config.get('proxy.httpsProxy')).toBeNull()
+      expect(config.get('proxy.useEnvProxy')).toBeNull()
+      expect(config.get('proxy.noProxy')).toBeNull()
     }
-    delete process.env.HTTPS_PROXY
-    delete process.env.NODE_USE_ENV_PROXY
-    delete process.env.NO_PROXY
-    const { config } = await import('../../../src/config/config.js')
-    expect(config.get('proxy.httpsProxy')).toBeNull()
-    expect(config.get('proxy.useEnvProxy')).toBeNull()
-    expect(config.get('proxy.noProxy')).toBeNull()
-  })
+  )
 
   test('should return auth enabled from environment variable', async () => {
     const { config } = await import('../../../src/config/config.js')
@@ -258,22 +270,30 @@ describe('config', () => {
 
   test('should throw error for invalid UUID format in single group ID', async () => {
     process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-12345678901'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should throw error for invalid UUID format with extra characters', async () => {
     process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-123456789012x'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should throw error for UUID with missing hyphens', async () => {
     process.env.AUTH_ALLOWED_GROUP_IDS = '12345678123412341234123456789012'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should throw error for UUID with wrong hyphen positions', async () => {
     process.env.AUTH_ALLOWED_GROUP_IDS = '123456781-234-1234-1234-123456789012'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should accept uppercase UUIDs', async () => {
@@ -289,28 +309,41 @@ describe('config', () => {
   })
 
   test('should throw error for comma-separated list with invalid UUID in middle', async () => {
-    process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-123456789012,invalid,87654321-4321-4321-4321-210987654321'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    process.env.AUTH_ALLOWED_GROUP_IDS =
+      '12345678-1234-1234-1234-123456789012,invalid,87654321-4321-4321-4321-210987654321'
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should handle leading comma in group IDs', async () => {
     process.env.AUTH_ALLOWED_GROUP_IDS = ',12345678-1234-1234-1234-123456789012'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should handle trailing comma in group IDs', async () => {
     process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-123456789012,'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should handle double comma in group IDs', async () => {
-    process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-123456789012,,12345678-1234-1234-1234-123456789013'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    process.env.AUTH_ALLOWED_GROUP_IDS =
+      '12345678-1234-1234-1234-123456789012,,12345678-1234-1234-1234-123456789013'
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should throw error for string with spaces', async () => {
-    process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-123456789012, 87654321-4321-4321-4321-210987654321'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    process.env.AUTH_ALLOWED_GROUP_IDS =
+      '12345678-1234-1234-1234-123456789012, 87654321-4321-4321-4321-210987654321'
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should convert single UUID string to array', async () => {
@@ -320,7 +353,8 @@ describe('config', () => {
   })
 
   test('should accept multiple valid UUIDs', async () => {
-    process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-123456789012,87654321-4321-4321-4321-210987654321,abcdef12-3456-7890-abcd-ef1234567890'
+    process.env.AUTH_ALLOWED_GROUP_IDS =
+      '12345678-1234-1234-1234-123456789012,87654321-4321-4321-4321-210987654321,abcdef12-3456-7890-abcd-ef1234567890'
     const { config } = await import('../../../src/config/config.js')
     expect(config.get('auth.allowedGroupIds')).toEqual([
       '12345678-1234-1234-1234-123456789012',
@@ -381,8 +415,11 @@ describe('config', () => {
   })
 
   test('should handle string that matches overall pattern but has invalid structure', async () => {
-    process.env.AUTH_ALLOWED_GROUP_IDS = '12345678-1234-1234-1234-123456789012,12345678-1234-1234-1234-12345678901z'
-    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow('Must be a comma separated list of valid UUIDs')
+    process.env.AUTH_ALLOWED_GROUP_IDS =
+      '12345678-1234-1234-1234-123456789012,12345678-1234-1234-1234-12345678901z'
+    await expect(async () => await import('../../../src/config/config.js')).rejects.toThrow(
+      'Must be a comma separated list of valid UUIDs'
+    )
   })
 
   test('should return soc enabled from environment variable', async () => {
@@ -408,12 +445,12 @@ describe('config', () => {
     expect(config.get(`mongo.mongoOptions.${optionName}`)).toBe(15000)
   })
 
-  test.each([
-    'MONGO_SERVER_SELECTION_TIMEOUT_MS',
-    'MONGO_CONNECT_TIMEOUT_MS'
-  ])('should reject invalid %s', async (envName) => {
-    process.env[envName] = 'not-a-number'
+  test.each(['MONGO_SERVER_SELECTION_TIMEOUT_MS', 'MONGO_CONNECT_TIMEOUT_MS'])(
+    'should reject invalid %s',
+    async (envName) => {
+      process.env[envName] = 'not-a-number'
 
-    await expect(import('../../../src/config/config.js')).rejects.toThrow()
-  })
+      await expect(import('../../../src/config/config.js')).rejects.toThrow()
+    }
+  )
 })

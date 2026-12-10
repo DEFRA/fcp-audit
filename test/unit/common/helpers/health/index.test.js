@@ -75,9 +75,12 @@ describe('runHealthChecks', () => {
     mockMongoHealthCheck.mockRejectedValueOnce(new Error('mongo unavailable'))
 
     let resolveSqs
-    mockSqsHealthCheck.mockImplementationOnce(() => new Promise((resolve) => {
-      resolveSqs = resolve
-    }))
+    mockSqsHealthCheck.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveSqs = resolve
+        })
+    )
 
     const result = runHealthChecks()
     const onSettled = vi.fn()

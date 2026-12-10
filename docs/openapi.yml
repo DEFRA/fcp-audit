@@ -38,7 +38,7 @@ paths:
                 success:
                   summary: Healthy service response
                   value:
-                    message: "success"
+                    message: 'success'
         '500':
           description: Service is unhealthy
           content:
@@ -50,8 +50,8 @@ paths:
                   summary: Service error response
                   value:
                     statusCode: 500
-                    error: "Internal Server Error"
-                    message: "Service temporarily unavailable"
+                    error: 'Internal Server Error'
+                    message: 'Service temporarily unavailable'
 
   /documentation:
     get:
@@ -80,7 +80,7 @@ paths:
       summary: Get all audit events
       description: |
         Retrieve all audit events with pagination support.
-        
+
         **Authentication Required**: This endpoint requires a valid JWT Bearer token from Microsoft Entra ID 
         with appropriate security group membership.
       operationId: getAuditEvents
@@ -93,7 +93,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - $ref: '#/components/parameters/AuditUserIdHeader'
         - name: page
@@ -128,15 +128,15 @@ paths:
                   value:
                     data:
                       events:
-                        - _id: "SURNLzhiN2M2YjBhLTRlYTItZTkxMS1hOTcxLTAwMGQzYTI4ZDFhMHxlNjZkNzhmNS1hNThkLTQ2ZjYtYTliNC1mOGM5MGU5OWI2ZGN8MjAyNS0xMi0wMVQxMjo1MTo0MS4zODFafDE5Mi4xNjguMS4xMDA="
-                          user: "IDM/8b7c6b0a-4ea2-e911-a971-000d3a28d1a0"
-                          sessionid: "e66d78f5-a58d-46f6-a9b4-f8c90e99b6dc"
-                          datetime: "2025-12-01T12:51:41.381Z"
-                          environment: "prod"
-                          version: "1.2"
-                          application: "FCP001"
-                          component: "fcp-audit"
-                          ip: "192.168.1.100"
+                        - _id: 'SURNLzhiN2M2YjBhLTRlYTItZTkxMS1hOTcxLTAwMGQzYTI4ZDFhMHxlNjZkNzhmNS1hNThkLTQ2ZjYtYTliNC1mOGM5MGU5OWI2ZGN8MjAyNS0xMi0wMVQxMjo1MTo0MS4zODFafDE5Mi4xNjguMS4xMDA='
+                          user: 'IDM/8b7c6b0a-4ea2-e911-a971-000d3a28d1a0'
+                          sessionid: 'e66d78f5-a58d-46f6-a9b4-f8c90e99b6dc'
+                          datetime: '2025-12-01T12:51:41.381Z'
+                          environment: 'prod'
+                          version: '1.2'
+                          application: 'FCP001'
+                          component: 'fcp-audit'
+                          ip: '192.168.1.100'
                           audit:
                             entities:
                               - entity: application
@@ -147,10 +147,10 @@ paths:
                             status: success
                             details:
                               caseid: CRM-09384721
-                          received: "2025-12-01T12:51:42.000Z"
+                          received: '2025-12-01T12:51:42.000Z'
                     links:
-                      self: "/api/v1/audit?page=1&pageSize=20"
-                      next: "/api/v1/audit?page=2&pageSize=20"
+                      self: '/api/v1/audit?page=1&pageSize=20'
+                      next: '/api/v1/audit?page=2&pageSize=20'
                       prev: null
                     meta:
                       page: 1
@@ -166,8 +166,8 @@ paths:
                   summary: Missing or invalid token
                   value:
                     statusCode: 401
-                    error: "Unauthorized"
-                    message: "Missing or invalid authentication token"
+                    error: 'Unauthorized'
+                    message: 'Missing or invalid authentication token'
         '403':
           description: Forbidden - Valid token but insufficient permissions
           content:
@@ -179,8 +179,8 @@ paths:
                   summary: Insufficient permissions
                   value:
                     statusCode: 403
-                    error: "Forbidden"
-                    message: "User does not have required security group membership"
+                    error: 'Forbidden'
+                    message: 'User does not have required security group membership'
 
   /api/v1/audit/summary:
     get:
@@ -203,7 +203,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - $ref: '#/components/parameters/AuditUserIdHeader'
       responses:
@@ -269,7 +269,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - $ref: '#/components/parameters/AuditUserIdHeader'
         - name: conditions
@@ -316,7 +316,7 @@ paths:
                     data:
                       events: []
                     links:
-                      self: "/api/v1/audit/search?page=1&pageSize=20"
+                      self: '/api/v1/audit/search?page=1&pageSize=20'
                       next: null
                       prev: null
                     meta:
@@ -360,7 +360,7 @@ paths:
           required: true
           schema:
             type: string
-            example: "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik..."
+            example: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...'
           style: simple
         - $ref: '#/components/parameters/AuditUserIdHeader'
         - name: conditions
@@ -414,7 +414,7 @@ components:
       required: false
       schema:
         type: string
-        example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        example: '3fa85f64-5717-4562-b3fc-2c963f66afa6'
       style: simple
 
   schemas:
@@ -424,10 +424,10 @@ components:
         message:
           type: string
           description: Health status message
-          example: "success"
+          example: 'success'
       required:
         - message
-    
+
     ErrorResponse:
       type: object
       properties:
@@ -438,11 +438,11 @@ components:
         error:
           type: string
           description: Error type
-          example: "Internal Server Error"
+          example: 'Internal Server Error'
         message:
           type: string
           description: Error message
-          example: "Service temporarily unavailable"
+          example: 'Service temporarily unavailable'
       required:
         - statusCode
         - error
@@ -454,47 +454,47 @@ components:
         _id:
           type: string
           description: Base64 encoded composite ID generated from user, sessionid, datetime, and ip
-          example: "SURNLzhiN2M2YjBhLTRlYTItZTkxMS1hOTcxLTAwMGQzYTI4ZDFhMHxlNjZkNzhmNS1hNThkLTQ2ZjYtYTliNC1mOGM5MGU5OWI2ZGN8MjAyNS0xMi0wMVQxMjo1MTo0MS4zODFafDE5Mi4xNjguMS4xMDA="
+          example: 'SURNLzhiN2M2YjBhLTRlYTItZTkxMS1hOTcxLTAwMGQzYTI4ZDFhMHxlNjZkNzhmNS1hNThkLTQ2ZjYtYTliNC1mOGM5MGU5OWI2ZGN8MjAyNS0xMi0wMVQxMjo1MTo0MS4zODFafDE5Mi4xNjguMS4xMDA='
         user:
           type: string
           maxLength: 50
           description: User identifier in format IDM/{user-guid} or AAD/{user-guid}
-          example: "IDM/8b7c6b0a-4ea2-e911-a971-000d3a28d1a0"
+          example: 'IDM/8b7c6b0a-4ea2-e911-a971-000d3a28d1a0'
         sessionid:
           type: string
           maxLength: 50
           description: Session identifier for tracking user session activities
-          example: "e66d78f5-a58d-46f6-a9b4-f8c90e99b6dc"
+          example: 'e66d78f5-a58d-46f6-a9b4-f8c90e99b6dc'
         datetime:
           type: string
           format: date-time
           description: Event timestamp in UTC ISO format
-          example: "2025-12-01T12:51:41.381Z"
+          example: '2025-12-01T12:51:41.381Z'
         environment:
           type: string
           maxLength: 20
           description: Environment generating the event
-          example: "prod"
+          example: 'prod'
         version:
           type: string
           maxLength: 10
           description: SOC JSON message format version
-          example: "1.2"
+          example: '1.2'
         application:
           type: string
           maxLength: 10
           description: Application/service identifier
-          example: "FCP001"
+          example: 'FCP001'
         component:
           type: string
           maxLength: 30
           description: Application component or internal name
-          example: "fcp-audit"
+          example: 'fcp-audit'
         ip:
           type: string
           maxLength: 20
           description: Source IP address of the event
-          example: "192.168.1.100"
+          example: '192.168.1.100'
         audit:
           type: object
           description: Audit extension fields for local retention
@@ -580,7 +580,7 @@ components:
           type: string
           format: date-time
           description: When the event was received by the audit service
-          example: "2025-12-01T12:51:42.000Z"
+          example: '2025-12-01T12:51:42.000Z'
       required:
         - _id
         - sessionid
@@ -783,14 +783,14 @@ components:
       bearerFormat: JWT
       description: |
         JWT Bearer token authentication using Microsoft Entra ID.
-        
+
         **Token Requirements:**
         - Valid JWT token from Microsoft Entra ID
         - Token must include security groups in claims
         - User must be member of authorized security groups
-        
+
         **Header Format:** `Authorization: Bearer <jwt-token>`
-        
+
         **Example Usage:**
         ```
         Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik...

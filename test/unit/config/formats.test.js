@@ -31,29 +31,30 @@ describe('securityGroupArray format', () => {
 
     test('should throw error for array with invalid UUID format', () => {
       const invalidUuid = 'not-a-uuid'
-      expect(() => securityGroupArray.validate([invalidUuid]))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      expect(() => securityGroupArray.validate([invalidUuid])).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for array with non-string element', () => {
       const nonString = 123
-      expect(() => securityGroupArray.validate([nonString]))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      expect(() => securityGroupArray.validate([nonString])).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for array with mixed valid and invalid UUIDs', () => {
-      const mixedUuids = [
-        '12345678-1234-1234-1234-123456789012',
-        'invalid-uuid'
-      ]
-      expect(() => securityGroupArray.validate(mixedUuids))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      const mixedUuids = ['12345678-1234-1234-1234-123456789012', 'invalid-uuid']
+      expect(() => securityGroupArray.validate(mixedUuids)).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for array with UUID-like string but wrong format', () => {
-      const almostUuid = '12345678-1234-1234-1234-12345678901'  // one char short
-      expect(() => securityGroupArray.validate([almostUuid]))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      const almostUuid = '12345678-1234-1234-1234-12345678901' // one char short
+      expect(() => securityGroupArray.validate([almostUuid])).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should validate single UUID string', () => {
@@ -62,50 +63,59 @@ describe('securityGroupArray format', () => {
     })
 
     test('should validate comma-separated UUID string', () => {
-      const validUuidString = '12345678-1234-1234-1234-123456789012,87654321-4321-4321-4321-210987654321'
+      const validUuidString =
+        '12345678-1234-1234-1234-123456789012,87654321-4321-4321-4321-210987654321'
       expect(() => securityGroupArray.validate(validUuidString)).not.toThrow()
     })
 
     test('should throw error for invalid single UUID string', () => {
       const invalidUuid = 'not-a-uuid'
-      expect(() => securityGroupArray.validate(invalidUuid))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      expect(() => securityGroupArray.validate(invalidUuid)).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for comma-separated string with invalid UUID', () => {
       const invalidUuidString = '12345678-1234-1234-1234-123456789012,invalid-uuid'
-      expect(() => securityGroupArray.validate(invalidUuidString))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      expect(() => securityGroupArray.validate(invalidUuidString)).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for string with valid pattern but invalid structure', () => {
-      const invalidStructure = '12345678-1234-1234-1234-12345678901z'  // 'z' instead of digit
-      expect(() => securityGroupArray.validate(invalidStructure))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      const invalidStructure = '12345678-1234-1234-1234-12345678901z' // 'z' instead of digit
+      expect(() => securityGroupArray.validate(invalidStructure)).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for string with extra characters', () => {
       const withExtra = '12345678-1234-1234-1234-123456789012extra'
-      expect(() => securityGroupArray.validate(withExtra))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      expect(() => securityGroupArray.validate(withExtra)).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for string with spaces around commas', () => {
-      const withSpaces = '12345678-1234-1234-1234-123456789012, 87654321-4321-4321-4321-210987654321'
-      expect(() => securityGroupArray.validate(withSpaces))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      const withSpaces =
+        '12345678-1234-1234-1234-123456789012, 87654321-4321-4321-4321-210987654321'
+      expect(() => securityGroupArray.validate(withSpaces)).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for string starting with comma', () => {
       const startingComma = ',12345678-1234-1234-1234-123456789012'
-      expect(() => securityGroupArray.validate(startingComma))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      expect(() => securityGroupArray.validate(startingComma)).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should throw error for string ending with comma', () => {
       const endingComma = '12345678-1234-1234-1234-123456789012,'
-      expect(() => securityGroupArray.validate(endingComma))
-        .toThrow('Must be a comma separated list of valid UUIDs')
+      expect(() => securityGroupArray.validate(endingComma)).toThrow(
+        'Must be a comma separated list of valid UUIDs'
+      )
     })
 
     test('should validate UUIDs with uppercase letters', () => {
@@ -144,7 +154,8 @@ describe('securityGroupArray format', () => {
     })
 
     test('should split comma-separated UUID string into array', () => {
-      const multipleUuids = '12345678-1234-1234-1234-123456789012,87654321-4321-4321-4321-210987654321'
+      const multipleUuids =
+        '12345678-1234-1234-1234-123456789012,87654321-4321-4321-4321-210987654321'
       const result = securityGroupArray.coerce(multipleUuids)
       expect(result).toEqual([
         '12345678-1234-1234-1234-123456789012',
@@ -153,7 +164,8 @@ describe('securityGroupArray format', () => {
     })
 
     test('should handle string with many comma-separated values', () => {
-      const manyUuids = '11111111-1111-1111-1111-111111111111,22222222-2222-2222-2222-222222222222,33333333-3333-3333-3333-333333333333'
+      const manyUuids =
+        '11111111-1111-1111-1111-111111111111,22222222-2222-2222-2222-222222222222,33333333-3333-3333-3333-333333333333'
       const result = securityGroupArray.coerce(manyUuids)
       expect(result).toEqual([
         '11111111-1111-1111-1111-111111111111',
