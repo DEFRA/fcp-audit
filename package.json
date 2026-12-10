@@ -10,8 +10,8 @@
     "docker:build": "docker compose build",
     "docker:dev": "docker compose up",
     "git:pre-commit-hook": "npm run lint:fix",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint . --fix && prettier --log-level warn --write .",
     "postinstall": "npm run setup:husky",
     "server:debug": "node --inspect-brk=0.0.0.0 --watch-path=./src ./src/index.js",
     "server:watch": "node --inspect=0.0.0.0 --watch-path=./src ./src/index.js",
@@ -19,7 +19,7 @@
     "start": "NODE_ENV=production node --use-strict .",
     "test": "TZ=UTC vitest run --coverage",
     "test:watch": "TZ=UTC vitest",
-    "docker:test": "npm run lint && mkdir -p -m 755 coverage 2>/dev/null || true && docker compose -p fcp-audit-test down -v && docker compose -f compose.yml -f compose.test.yml run --build --rm fcp-audit",
+    "docker:test": "npm run lint && (mkdir -p -m 755 coverage 2>/dev/null || true) && docker compose -p fcp-audit-test down -v && docker compose -f compose.yml -f compose.test.yml run --build --rm fcp-audit",
     "docker:test:watch": "docker compose -p fcp-audit-test down -v && docker compose -f compose.yml -f compose.test.yml -f compose.test.watch.yml run --build --rm fcp-audit",
     "docker:test:proxy": "./scripts/test-proxy.sh",
     "check:synthetic-ids": "sfd-id-check --staged"
@@ -62,6 +62,7 @@
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
     "neostandard": "0.12.1",
+    "prettier": "3.10.1",
     "vitest": "4.1.12"
   },
   "overrides": {
