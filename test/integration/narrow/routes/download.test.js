@@ -19,8 +19,8 @@ const { createServer } = await import('../../../../src/server.js')
 
 let server
 
-function makeCsvReadable (csvString) {
-  const r = new Readable({ read () {} })
+function makeCsvReadable(csvString) {
+  const r = new Readable({ read() {} })
   r.push(csvString)
   r.push(null)
   return r
@@ -80,7 +80,8 @@ describe('GET /api/v1/audit/download', () => {
   })
 
   test('passes parsed conditions to getDownloadStream', async () => {
-    const url = '/api/v1/audit/download?conditions[0][field]=application&conditions[0][operator]=eq&conditions[0][value]=FCP001'
+    const url =
+      '/api/v1/audit/download?conditions[0][field]=application&conditions[0][operator]=eq&conditions[0][value]=FCP001'
 
     await server.inject({ method: 'GET', url })
 
@@ -90,7 +91,8 @@ describe('GET /api/v1/audit/download', () => {
   })
 
   test('returns 400 for invalid condition field', async () => {
-    const url = '/api/v1/audit/download?conditions[0][field]=__invalid__&conditions[0][operator]=eq&conditions[0][value]=FCP001'
+    const url =
+      '/api/v1/audit/download?conditions[0][field]=__invalid__&conditions[0][operator]=eq&conditions[0][value]=FCP001'
 
     const response = await server.inject({ method: 'GET', url })
 

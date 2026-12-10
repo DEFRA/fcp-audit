@@ -79,14 +79,14 @@ npm run docker:test:proxy
 
 The service exposes the following endpoints at `http://localhost:3004`:
 
-| Method | Endpoint | Auth Required | Description |
-|--------|----------|--------------|-------------|
-| `GET` | `/health` | No | Service health check |
-| `GET` | `/documentation` | No | Swagger UI (development only) |
-| `GET` | `/api/v1/audit` | Yes | List audit events (paginated) |
-| `GET` | `/api/v1/audit/summary` | Yes | Summary of events by application/component |
-| `GET` | `/api/v1/audit/search` | Yes | Search audit events by conditions |
-| `GET` | `/api/v1/audit/download` | Yes | Download list of audit events
+| Method | Endpoint                 | Auth Required | Description                                |
+| ------ | ------------------------ | ------------- | ------------------------------------------ |
+| `GET`  | `/health`                | No            | Service health check                       |
+| `GET`  | `/documentation`         | No            | Swagger UI (development only)              |
+| `GET`  | `/api/v1/audit`          | Yes           | List audit events (paginated)              |
+| `GET`  | `/api/v1/audit/summary`  | Yes           | Summary of events by application/component |
+| `GET`  | `/api/v1/audit/search`   | Yes           | Search audit events by conditions          |
+| `GET`  | `/api/v1/audit/download` | Yes           | Download list of audit events              |
 
 All authenticated endpoints require a valid JWT Bearer token from Microsoft Entra ID with the appropriate security group membership.
 
@@ -102,63 +102,63 @@ The FCP Audit service can be configured using the following environment variable
 
 ### Core Service
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `NODE_ENV` | Runtime environment (`development`, `test`, `production`) | - | No |
-| `HOST` | IP address to bind the service | `0.0.0.0` | No |
-| `PORT` | Port number to bind the service | `3004` | No |
-| `SERVICE_VERSION` | Service version (injected in CDP environments) | `null` | No |
-| `ENVIRONMENT` | CDP environment name | `local` | No |
+| Variable          | Description                                               | Default   | Required |
+| ----------------- | --------------------------------------------------------- | --------- | -------- |
+| `NODE_ENV`        | Runtime environment (`development`, `test`, `production`) | -         | No       |
+| `HOST`            | IP address to bind the service                            | `0.0.0.0` | No       |
+| `PORT`            | Port number to bind the service                           | `3004`    | No       |
+| `SERVICE_VERSION` | Service version (injected in CDP environments)            | `null`    | No       |
+| `ENVIRONMENT`     | CDP environment name                                      | `local`   | No       |
 
 ### AWS
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `AWS_REGION` | AWS region for services | `eu-west-2` | No |
-| `AWS_ENDPOINT_URL` | AWS endpoint URL (for Floci) | `null` | No |
-| `AWS_ACCESS_KEY_ID` | AWS access key ID | `null` | No |
-| `AWS_SECRET_ACCESS_KEY` | AWS secret access key | `null` | No |
-| `AWS_SQS_QUEUE_URL` | SQS queue URL for event consumption | `null` | Yes |
-| `AUDIT_INTERNAL_PUBLISH_SNS_TOPIC_ARN` | SNS topic ARN used to publish API audit events | `null` | Yes |
+| Variable                               | Description                                    | Default     | Required |
+| -------------------------------------- | ---------------------------------------------- | ----------- | -------- |
+| `AWS_REGION`                           | AWS region for services                        | `eu-west-2` | No       |
+| `AWS_ENDPOINT_URL`                     | AWS endpoint URL (for Floci)                   | `null`      | No       |
+| `AWS_ACCESS_KEY_ID`                    | AWS access key ID                              | `null`      | No       |
+| `AWS_SECRET_ACCESS_KEY`                | AWS secret access key                          | `null`      | No       |
+| `AWS_SQS_QUEUE_URL`                    | SQS queue URL for event consumption            | `null`      | Yes      |
+| `AUDIT_INTERNAL_PUBLISH_SNS_TOPIC_ARN` | SNS topic ARN used to publish API audit events | `null`      | Yes      |
 
 ### MongoDB
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `MONGO_URI` | MongoDB connection URI | `mongodb://127.0.0.1:27017/` | No |
-| `MONGO_DATABASE` | MongoDB database name | `fcp-audit` | No |
-| `MONGO_RETRY_WRITES` | Enable MongoDB write retries | `null` | No |
-| `MONGO_READ_PREFERENCE` | MongoDB read preference | `null` | No |
-| `MONGO_SERVER_SELECTION_TIMEOUT_MS` | Maximum time in milliseconds to select a suitable MongoDB server | `10000` | No |
-| `MONGO_CONNECT_TIMEOUT_MS` | Maximum time in milliseconds to establish a MongoDB TCP connection | `10000` | No |
+| Variable                            | Description                                                        | Default                      | Required |
+| ----------------------------------- | ------------------------------------------------------------------ | ---------------------------- | -------- |
+| `MONGO_URI`                         | MongoDB connection URI                                             | `mongodb://127.0.0.1:27017/` | No       |
+| `MONGO_DATABASE`                    | MongoDB database name                                              | `fcp-audit`                  | No       |
+| `MONGO_RETRY_WRITES`                | Enable MongoDB write retries                                       | `null`                       | No       |
+| `MONGO_READ_PREFERENCE`             | MongoDB read preference                                            | `null`                       | No       |
+| `MONGO_SERVER_SELECTION_TIMEOUT_MS` | Maximum time in milliseconds to select a suitable MongoDB server   | `10000`                      | No       |
+| `MONGO_CONNECT_TIMEOUT_MS`          | Maximum time in milliseconds to establish a MongoDB TCP connection | `10000`                      | No       |
 
 ### Logging
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `LOG_ENABLED` | Enable/disable logging | `true` (false in test) | No |
-| `LOG_LEVEL` | Logging level | `info` | No |
-| `LOG_FORMAT` | Log output format (`ecs`, `pino-pretty`) | `ecs` (prod), `pino-pretty` (dev) | No |
+| Variable      | Description                              | Default                           | Required |
+| ------------- | ---------------------------------------- | --------------------------------- | -------- |
+| `LOG_ENABLED` | Enable/disable logging                   | `true` (false in test)            | No       |
+| `LOG_LEVEL`   | Logging level                            | `info`                            | No       |
+| `LOG_FORMAT`  | Log output format (`ecs`, `pino-pretty`) | `ecs` (prod), `pino-pretty` (dev) | No       |
 
 ### Security and Performance
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `NODE_USE_ENV_PROXY` | Enable Node.js native proxy support for `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY`, must be `1` (set via cdp-app-config) | unset | Yes, in CDP environments |
-| `HTTPS_PROXY` | Outbound proxy URL for HTTPS requests (set via cdp-app-config) | unset | Yes, in CDP environments |
-| `NO_PROXY` | Hosts that bypass the outbound proxy, e.g. SQS (set via cdp-app-config) | unset | Yes, in CDP environments |
-| `ENABLE_SECURE_CONTEXT` | Enable secure context | `true` (prod), `false` (dev) | No |
-| `ENABLE_METRICS` | Enable metrics reporting | `true` (prod), `false` (dev) | No |
-| `TRACING_HEADER` | CDP tracing header name | `x-cdp-request-id` | No |
-| `DATA_GLOBAL_TTL` | Global TTL for data in seconds | `null` | No |
+| Variable                | Description                                                                                                         | Default                      | Required                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------ |
+| `NODE_USE_ENV_PROXY`    | Enable Node.js native proxy support for `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY`, must be `1` (set via cdp-app-config) | unset                        | Yes, in CDP environments |
+| `HTTPS_PROXY`           | Outbound proxy URL for HTTPS requests (set via cdp-app-config)                                                      | unset                        | Yes, in CDP environments |
+| `NO_PROXY`              | Hosts that bypass the outbound proxy, e.g. SQS (set via cdp-app-config)                                             | unset                        | Yes, in CDP environments |
+| `ENABLE_SECURE_CONTEXT` | Enable secure context                                                                                               | `true` (prod), `false` (dev) | No                       |
+| `ENABLE_METRICS`        | Enable metrics reporting                                                                                            | `true` (prod), `false` (dev) | No                       |
+| `TRACING_HEADER`        | CDP tracing header name                                                                                             | `x-cdp-request-id`           | No                       |
+| `DATA_GLOBAL_TTL`       | Global TTL for data in seconds                                                                                      | `null`                       | No                       |
 
 ### Authentication
 
-| Variable | Description | Default | Required |
-|----------|-------------|---------|----------|
-| `AUTH_ENABLED` | Enable authentication | `true` | No |
-| `AUTH_TENANT_ID` | Microsoft Entra ID tenant ID | `null` | If Auth Enabled |
-| `AUTH_ALLOWED_GROUP_IDS` | Comma-separated allowed security group IDs | `null` | If Auth Enabled |
+| Variable                 | Description                                | Default | Required        |
+| ------------------------ | ------------------------------------------ | ------- | --------------- |
+| `AUTH_ENABLED`           | Enable authentication                      | `true`  | No              |
+| `AUTH_TENANT_ID`         | Microsoft Entra ID tenant ID               | `null`  | If Auth Enabled |
+| `AUTH_ALLOWED_GROUP_IDS` | Comma-separated allowed security group IDs | `null`  | If Auth Enabled |
 
 ### Startup Health Checks
 
@@ -183,9 +183,9 @@ Add this to your `docker-compose.yml`:
 ```yaml
 services:
   # Your existing services...
-  
+
   fcp-audit:
-    image: defradigital/fcp-audit:latest  # Or specific version tag
+    image: defradigital/fcp-audit:latest # Or specific version tag
     depends_on:
       mongodb:
         condition: service_healthy
@@ -236,7 +236,7 @@ services:
     image: amazon/aws-cli
     entrypoint: sh
     command: /init/init.sh
-    restart: "no"
+    restart: 'no'
     depends_on:
       floci:
         condition: service_started
@@ -266,6 +266,7 @@ Copy or reference the Floci setup script from the fcp-audit repository at [`floc
 ### Accessing the Service
 
 Once running, the fcp-audit service will be available at:
+
 - **API**: `http://localhost:3004`
 - **Health Check**: `http://localhost:3004/health`
 
@@ -285,13 +286,13 @@ node scripts/send-test-event.js [options]
 
 ### Options
 
-| Flag | Description |
-|------|-------------|
-| _(none)_ | Send a single event containing both `audit` and `security` objects |
-| `--audit` | Send an event with an `audit` object only |
-| `--security` | Send an event with a `security` object only |
-| `--rand` | Send a randomly generated event. Randomises the payload combination (audit-only, security-only, or both), field values, application/component, entities, and accounts |
-| `--events <n>` | Send `n` events (default: `1`). Each event is independently generated when combined with `--rand` |
+| Flag           | Description                                                                                                                                                           |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| _(none)_       | Send a single event containing both `audit` and `security` objects                                                                                                    |
+| `--audit`      | Send an event with an `audit` object only                                                                                                                             |
+| `--security`   | Send an event with a `security` object only                                                                                                                           |
+| `--rand`       | Send a randomly generated event. Randomises the payload combination (audit-only, security-only, or both), field values, application/component, entities, and accounts |
+| `--events <n>` | Send `n` events (default: `1`). Each event is independently generated when combined with `--rand`                                                                     |
 
 ### Examples
 
@@ -316,7 +317,6 @@ node scripts/send-test-event.js --audit --events 50
 
 - Events with a `security` object are forwarded to SOC but **not** persisted in MongoDB. Only events containing an `audit` object are stored.
 - When using `--rand`, the script randomly selects from all three valid applications (`Single Front Door`, `Data Access Layer`, `Grants Platform`) and their corresponding components.
-
 
 ## Accessing the Dead-Letter Queue
 
@@ -355,13 +355,13 @@ aws sqs start-message-move-task \
 
 The Core Delivery Platforms' (CDP) streamlined Elastic Common Schema (ECS) enforces a paired down set of keys when searching in OpenSearch (see https://portal.cdp-int.defra.cloud/documentation/how-to/logging.md). These keys don't provide a perfect mapping to the keys we log. The table below shows which event fields map to which ECS key.
 
-| Event field   | ECS key       |
-| ------------- | ------------- |
-| correlationid | trace.id      |
-| datetime      | event/created |
-| environment   | event/category|
-| application   | tenant/id     |
-| component     | tenant/message|
+| Event field   | ECS key        |
+| ------------- | -------------- |
+| correlationid | trace.id       |
+| datetime      | event/created  |
+| environment   | event/category |
+| application   | tenant/id      |
+| component     | tenant/message |
 
 ## Licence
 

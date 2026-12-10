@@ -108,7 +108,18 @@ describe('transform event', () => {
 
     test('should only contain expected properties', () => {
       const result = transformEvent(event)
-      const expectedKeys = ['user', 'sessionid', 'correlationid', 'datetime', 'environment', 'version', 'application', 'component', 'ip', 'audit']
+      const expectedKeys = [
+        'user',
+        'sessionid',
+        'correlationid',
+        'datetime',
+        'environment',
+        'version',
+        'application',
+        'component',
+        'ip',
+        'audit'
+      ]
       expect(Object.keys(result.auditEvent)).toEqual(expectedKeys)
     })
   })
@@ -189,7 +200,20 @@ describe('transform event', () => {
 
     test('should only contain expected properties', () => {
       const result = transformEvent(event)
-      const expectedKeys = ['user', 'sessionid', 'correlationid', 'datetime', 'environment', 'version', 'application', 'component', 'ip', 'pmccode', 'priority', 'details']
+      const expectedKeys = [
+        'user',
+        'sessionid',
+        'correlationid',
+        'datetime',
+        'environment',
+        'version',
+        'application',
+        'component',
+        'ip',
+        'pmccode',
+        'priority',
+        'details'
+      ]
       expect(Object.keys(result.socEvent)).toEqual(expectedKeys)
     })
   })

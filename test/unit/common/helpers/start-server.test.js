@@ -69,9 +69,7 @@ describe('startServer', () => {
     mockRunHealthChecks.mockResolvedValue(undefined)
 
     createServerImport = await import('../../../../src/server.js')
-    startServerImport = await import(
-      '../../../../src/common/helpers/start-server.js'
-    )
+    startServerImport = await import('../../../../src/common/helpers/start-server.js')
 
     const pollingImport = await import('../../../../src/events/polling.js')
     startPolling = pollingImport.startPolling
@@ -101,28 +99,18 @@ describe('startServer', () => {
       expect(hapiServerSpy).toHaveBeenCalled()
       expect(startPolling).toHaveBeenCalled()
 
-      expect(createServerSpy.mock.invocationCallOrder[0])
-        .toBeLessThan(mockRunHealthChecks.mock.invocationCallOrder[0])
+      expect(createServerSpy.mock.invocationCallOrder[0]).toBeLessThan(
+        mockRunHealthChecks.mock.invocationCallOrder[0]
+      )
 
-      expect(mockRunHealthChecks.mock.invocationCallOrder[0])
-        .toBeLessThan(startPolling.mock.invocationCallOrder[0])
+      expect(mockRunHealthChecks.mock.invocationCallOrder[0]).toBeLessThan(
+        startPolling.mock.invocationCallOrder[0]
+      )
 
-      expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(
-        1,
-        'Custom secure context is disabled'
-      )
-      expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(
-        2,
-        'Setting up MongoDb'
-      )
-      expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(
-        3,
-        'MongoDb connected to fcp-audit'
-      )
-      expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(
-        4,
-        'Server started successfully'
-      )
+      expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(1, 'Custom secure context is disabled')
+      expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(2, 'Setting up MongoDb')
+      expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(3, 'MongoDb connected to fcp-audit')
+      expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(4, 'Server started successfully')
       expect(mockHapiLoggerInfo).toHaveBeenNthCalledWith(
         5,
         'Access your backend on http://localhost:3098'
@@ -138,8 +126,7 @@ describe('startServer', () => {
       mockRunHealthChecks.mockReset()
       mockRunHealthChecks.mockResolvedValue(undefined)
 
-      processExitSpy = vi.spyOn(process, 'exit')
-        .mockImplementation(() => {})
+      processExitSpy = vi.spyOn(process, 'exit').mockImplementation(() => {})
     })
 
     afterEach(() => {
@@ -150,9 +137,10 @@ describe('startServer', () => {
       let resolveChecks
 
       mockRunHealthChecks.mockImplementationOnce(
-        () => new Promise((resolve) => {
-          resolveChecks = resolve
-        })
+        () =>
+          new Promise((resolve) => {
+            resolveChecks = resolve
+          })
       )
 
       const starting = startServerImport.startServer()
@@ -161,12 +149,11 @@ describe('startServer', () => {
         expect(mockRunHealthChecks).toHaveBeenCalledOnce()
       })
 
-      expect(mockHapiLoggerInfo).toHaveBeenCalledWith(
-        'Custom secure context is disabled'
-      )
+      expect(mockHapiLoggerInfo).toHaveBeenCalledWith('Custom secure context is disabled')
 
-      expect(mockHapiLoggerInfo.mock.invocationCallOrder[0])
-        .toBeLessThan(mockRunHealthChecks.mock.invocationCallOrder[0])
+      expect(mockHapiLoggerInfo.mock.invocationCallOrder[0]).toBeLessThan(
+        mockRunHealthChecks.mock.invocationCallOrder[0]
+      )
 
       expect(startPolling).not.toHaveBeenCalled()
 
@@ -185,23 +172,19 @@ describe('startServer', () => {
       async (name) => {
         const error = new AggregateError(
           [new Error(`${name} unavailable`)],
-              `Startup health checks failed: ${name}`
+          `Startup health checks failed: ${name}`
         )
 
         mockRunHealthChecks.mockRejectedValueOnce(error)
 
-        await expect(
-          startServerImport.startServer()
-        ).resolves.toBeUndefined()
+        await expect(startServerImport.startServer()).resolves.toBeUndefined()
 
         expect(mockRunHealthChecks).toHaveBeenCalledOnce()
         expect(createServerSpy).toHaveBeenCalledOnce()
         expect(hapiServerSpy).toHaveBeenCalledOnce()
         expect(startPolling).not.toHaveBeenCalled()
 
-        expect(mockLoggerInfo).toHaveBeenCalledWith(
-          'Server failed to start'
-        )
+        expect(mockLoggerInfo).toHaveBeenCalledWith('Server failed to start')
         expect(mockLoggerError).toHaveBeenCalledWith(error)
         expect(processExitSpy).toHaveBeenCalledWith(1)
       }
@@ -215,12 +198,9 @@ describe('startServer', () => {
       vi.clearAllMocks()
 
       mockRunHealthChecks.mockResolvedValue(undefined)
-      createServerSpy.mockRejectedValueOnce(
-        new Error('Server failed to start')
-      )
+      createServerSpy.mockRejectedValueOnce(new Error('Server failed to start'))
 
-      processExitSpy = vi.spyOn(process, 'exit')
-        .mockImplementation(() => {})
+      processExitSpy = vi.spyOn(process, 'exit').mockImplementation(() => {})
     })
 
     afterEach(() => {
@@ -230,12 +210,8 @@ describe('startServer', () => {
     test('Should log failed startup message', async () => {
       await startServerImport.startServer()
 
-      expect(mockLoggerInfo).toHaveBeenCalledWith(
-        'Server failed to start'
-      )
-      expect(mockLoggerError).toHaveBeenCalledWith(
-        new Error('Server failed to start')
-      )
+      expect(mockLoggerInfo).toHaveBeenCalledWith('Server failed to start')
+      expect(mockLoggerError).toHaveBeenCalledWith(new Error('Server failed to start'))
     })
 
     test('Should exit the process with a failure code', async () => {

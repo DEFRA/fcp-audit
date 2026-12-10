@@ -28,7 +28,7 @@ vi.mock('../../../src/events/search.js', () => ({
 
 const { getDownloadStream } = await import('../../../src/events/download.js')
 
-function streamToString (stream) {
+function streamToString(stream) {
   return new Promise((resolve, reject) => {
     const chunks = []
     stream.on('data', (chunk) => chunks.push(chunk))
@@ -37,8 +37,8 @@ function streamToString (stream) {
   })
 }
 
-function makeObjectReadable (docs) {
-  const r = new Readable({ objectMode: true, read () {} })
+function makeObjectReadable(docs) {
+  const r = new Readable({ objectMode: true, read() {} })
   for (const doc of docs) {
     r.push(doc)
   }
@@ -102,7 +102,9 @@ describe('getDownloadStream', () => {
     const csv = await streamToString(result)
     const lines = csv.trim().split('\n')
 
-    expect(lines[0]).toBe('application,component,audit.status,audit.entities.0.entity,audit.entities.0.action')
+    expect(lines[0]).toBe(
+      'application,component,audit.status,audit.entities.0.entity,audit.entities.0.action'
+    )
   })
 
   test('emits data rows with values in correct column order', async () => {

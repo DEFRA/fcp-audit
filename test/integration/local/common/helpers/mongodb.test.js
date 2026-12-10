@@ -1,5 +1,10 @@
 import { describe, beforeAll, afterAll, beforeEach, afterEach, test, expect } from 'vitest'
-import { createMongoDbConnection, closeMongoDbConnection, getMongoDb, configureGlobalTtlIndexes } from '../../../../../src/common/helpers/mongodb.js'
+import {
+  createMongoDbConnection,
+  closeMongoDbConnection,
+  getMongoDb,
+  configureGlobalTtlIndexes
+} from '../../../../../src/common/helpers/mongodb.js'
 import { config } from '../../../../../src/config/config.js'
 
 const AUDIT_COLLECTION_NAME = 'audit'
@@ -20,7 +25,7 @@ afterEach(async () => {
   const collections = await db.listCollections({ name: AUDIT_COLLECTION_NAME }).toArray()
   if (collections.length > 0) {
     const indexes = await db.collection(AUDIT_COLLECTION_NAME).indexes()
-    if (indexes.some(index => index.name === TTL_INDEX_NAME)) {
+    if (indexes.some((index) => index.name === TTL_INDEX_NAME)) {
       await db.collection(AUDIT_COLLECTION_NAME).dropIndex(TTL_INDEX_NAME)
     }
   }
@@ -38,7 +43,7 @@ describe('configureGlobalTtlIndexes', () => {
       await configureGlobalTtlIndexes(db)
 
       const indexes = await db.collection(AUDIT_COLLECTION_NAME).indexes()
-      const ttlIndex = indexes.find(index => index.name === TTL_INDEX_NAME)
+      const ttlIndex = indexes.find((index) => index.name === TTL_INDEX_NAME)
 
       expect(ttlIndex).toBeDefined()
       expect(ttlIndex.expireAfterSeconds).toBe(globalTtl)
@@ -50,7 +55,7 @@ describe('configureGlobalTtlIndexes', () => {
       await expect(configureGlobalTtlIndexes(db)).resolves.toBeUndefined()
 
       const indexes = await db.collection(AUDIT_COLLECTION_NAME).indexes()
-      const ttlIndexes = indexes.filter(index => index.name === TTL_INDEX_NAME)
+      const ttlIndexes = indexes.filter((index) => index.name === TTL_INDEX_NAME)
 
       expect(ttlIndexes).toHaveLength(1)
       expect(ttlIndexes[0].expireAfterSeconds).toBe(globalTtl)
@@ -64,7 +69,7 @@ describe('configureGlobalTtlIndexes', () => {
       await configureGlobalTtlIndexes(db)
 
       const indexes = await db.collection(AUDIT_COLLECTION_NAME).indexes()
-      const ttlIndex = indexes.find(index => index.name === TTL_INDEX_NAME)
+      const ttlIndex = indexes.find((index) => index.name === TTL_INDEX_NAME)
 
       expect(ttlIndex).toBeDefined()
       expect(ttlIndex.expireAfterSeconds).toBe(updatedTtl)
@@ -77,12 +82,14 @@ describe('configureGlobalTtlIndexes', () => {
     })
 
     test('should remove the TTL index when one exists', async () => {
-      await db.collection(AUDIT_COLLECTION_NAME).createIndex({ received: 1 }, { name: TTL_INDEX_NAME, expireAfterSeconds: 86400 })
+      await db
+        .collection(AUDIT_COLLECTION_NAME)
+        .createIndex({ received: 1 }, { name: TTL_INDEX_NAME, expireAfterSeconds: 86400 })
 
       await configureGlobalTtlIndexes(db)
 
       const indexes = await db.collection(AUDIT_COLLECTION_NAME).indexes()
-      const ttlIndex = indexes.find(index => index.name === TTL_INDEX_NAME)
+      const ttlIndex = indexes.find((index) => index.name === TTL_INDEX_NAME)
 
       expect(ttlIndex).toBeUndefined()
     })
@@ -91,7 +98,7 @@ describe('configureGlobalTtlIndexes', () => {
       await expect(configureGlobalTtlIndexes(db)).resolves.toBeUndefined()
 
       const indexes = await db.collection(AUDIT_COLLECTION_NAME).indexes()
-      const ttlIndex = indexes.find(index => index.name === TTL_INDEX_NAME)
+      const ttlIndex = indexes.find((index) => index.name === TTL_INDEX_NAME)
 
       expect(ttlIndex).toBeUndefined()
     })

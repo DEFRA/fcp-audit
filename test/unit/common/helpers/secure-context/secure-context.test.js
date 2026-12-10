@@ -5,9 +5,7 @@ import { requestLogger } from '../../../../../src/common/helpers/logging/request
 import { config } from '../../../../../src/config/config.js'
 
 const mockAddCACert = vi.fn()
-const mockCreateSecureContext = vi
-  .fn()
-  .mockReturnValue({ context: { addCACert: mockAddCACert } })
+const mockCreateSecureContext = vi.fn().mockReturnValue({ context: { addCACert: mockAddCACert } })
 
 vi.mock('hapi-pino', () => ({
   default: {
@@ -48,9 +46,7 @@ describe('secureContext', () => {
     })
 
     test('secureContext decorator should not be available', () => {
-      expect(server.logger.info).toHaveBeenCalledWith(
-        'Custom secure context is disabled'
-      )
+      expect(server.logger.info).toHaveBeenCalledWith('Custom secure context is disabled')
     })
 
     test('Logger should give us disabled message', () => {
@@ -109,9 +105,7 @@ describe('secureContext', () => {
     })
 
     test('Should log about not finding any TRUSTSTORE_ certs', () => {
-      expect(server.logger.info).toHaveBeenCalledWith(
-        'Could not find any TRUSTSTORE_ certificates'
-      )
+      expect(server.logger.info).toHaveBeenCalledWith('Could not find any TRUSTSTORE_ certificates')
     })
   })
 })

@@ -1,7 +1,8 @@
 import { constants as httpConstants } from 'node:http2'
 import { describe, test, beforeEach, afterEach, vi, expect } from 'vitest'
 
-const { HTTP_STATUS_OK, HTTP_STATUS_INTERNAL_SERVER_ERROR, HTTP_STATUS_GATEWAY_TIMEOUT } = httpConstants
+const { HTTP_STATUS_OK, HTTP_STATUS_INTERNAL_SERVER_ERROR, HTTP_STATUS_GATEWAY_TIMEOUT } =
+  httpConstants
 
 vi.mock('../../../../src/events/polling.js', () => ({
   startPolling: vi.fn(),
@@ -41,7 +42,9 @@ describe('GET /api/v1/audit', () => {
 
     expect(mockGetEvents).toHaveBeenCalledWith({ page: 1, pageSize: 20 })
     expect(response.statusCode).toBe(HTTP_STATUS_OK)
-    expect(JSON.parse(response.payload)).toEqual(expect.objectContaining({ data: { events: ['event1', 'event2'] } }))
+    expect(JSON.parse(response.payload)).toEqual(
+      expect.objectContaining({ data: { events: ['event1', 'event2'] } })
+    )
   })
 
   test('should pass page and pageSize query params to getEvents', async () => {
@@ -53,7 +56,9 @@ describe('GET /api/v1/audit', () => {
 
     expect(mockGetEvents).toHaveBeenCalledWith({ page: 2, pageSize: 5 })
     expect(response.statusCode).toBe(HTTP_STATUS_OK)
-    expect(JSON.parse(response.payload)).toEqual(expect.objectContaining({ data: { events: ['event1', 'event2'] } }))
+    expect(JSON.parse(response.payload)).toEqual(
+      expect.objectContaining({ data: { events: ['event1', 'event2'] } })
+    )
   })
 
   test('should include correct links in response', async () => {
@@ -69,12 +74,14 @@ describe('GET /api/v1/audit', () => {
     const response = await server.inject(options)
     const payload = JSON.parse(response.payload)
 
-    expect(payload.links).toEqual(expect.objectContaining({
-      self: expect.any(String),
-      first: expect.any(String),
-      prev: expect.any(String),
-      next: expect.any(String)
-    }))
+    expect(payload.links).toEqual(
+      expect.objectContaining({
+        self: expect.any(String),
+        first: expect.any(String),
+        prev: expect.any(String),
+        next: expect.any(String)
+      })
+    )
   })
 
   test('should include correct meta in response', async () => {

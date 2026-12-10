@@ -39,11 +39,13 @@ describe('sns health check', () => {
         ip: '127.0.0.1',
         user: 'startup-healthcheck',
         audit: {
-          entities: [{
-            entity: 'audit',
-            action: 'created',
-            entityid: 'fcp-audit startup healthcheck'
-          }],
+          entities: [
+            {
+              entity: 'audit',
+              action: 'created',
+              entityid: 'fcp-audit startup healthcheck'
+            }
+          ],
           status: 'success'
         }
       },
@@ -62,9 +64,7 @@ describe('sns health check', () => {
         sns: { topicArn: value }
       })
 
-      await expect(healthCheck()).rejects.toThrow(
-        'AUDIT_INTERNAL_PUBLISH_SNS_TOPIC_ARN is not set'
-      )
+      await expect(healthCheck()).rejects.toThrow('AUDIT_INTERNAL_PUBLISH_SNS_TOPIC_ARN is not set')
 
       expect(mockPublishAuditEvent).not.toHaveBeenCalled()
       expect(mockLogError).toHaveBeenCalledWith(
@@ -84,12 +84,7 @@ describe('sns health check', () => {
 
     await expect(healthCheck()).rejects.toBe(error)
 
-    expect(mockLogError).toHaveBeenCalledWith(
-      error,
-      'Error publishing startup audit event to SNS'
-    )
-    expect(mockLogInfo).not.toHaveBeenCalledWith(
-      expect.stringContaining('SUCCESS:')
-    )
+    expect(mockLogError).toHaveBeenCalledWith(error, 'Error publishing startup audit event to SNS')
+    expect(mockLogInfo).not.toHaveBeenCalledWith(expect.stringContaining('SUCCESS:'))
   })
 })

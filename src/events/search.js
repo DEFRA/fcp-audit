@@ -28,40 +28,51 @@ export const ALLOWED_FIELDS = new Set([
 
 export const CUSTOM_FIELD_PATTERN = /^details\.[a-zA-Z_][a-zA-Z0-9_-]*$/
 
-const entitySubFields = new Set(['audit.entities.entity', 'audit.entities.action', 'audit.entities.entityid'])
+const entitySubFields = new Set([
+  'audit.entities.entity',
+  'audit.entities.action',
+  'audit.entities.entityid'
+])
 const dateCoercibleOperators = new Set(['eq', 'ne', 'lt', 'gt'])
 
-function escapeRegex (value) {
+function escapeRegex(value) {
   return value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
 }
 
-function coerceValue (field, operator, value) {
+function coerceValue(field, operator, value) {
   if (field === 'datetime' && dateCoercibleOperators.has(operator)) {
     return new Date(value)
   }
   return value
 }
 
-function buildCondition (operator, value) {
+function buildCondition(operator, value) {
   switch (operator) {
-    case 'eq': return { $eq: value }
-    case 'ne': return { $ne: value }
-    case 'lt': return { $lt: value }
-    case 'gt': return { $gt: value }
-    case 'contains': return { $regex: escapeRegex(value), $options: 'i' }
-    case 'notContains': return { $not: { $regex: escapeRegex(value), $options: 'i' } }
-    default: return undefined
+    case 'eq':
+      return { $eq: value }
+    case 'ne':
+      return { $ne: value }
+    case 'lt':
+      return { $lt: value }
+    case 'gt':
+      return { $gt: value }
+    case 'contains':
+      return { $regex: escapeRegex(value), $options: 'i' }
+    case 'notContains':
+      return { $not: { $regex: escapeRegex(value), $options: 'i' } }
+    default:
+      return undefined
   }
 }
 
-function resolveMongoField (field) {
+function resolveMongoField(field) {
   if (field.startsWith('details.')) {
     return `audit.${field}`
   }
   return field
 }
 
-function applyEntityCondition (entityElemMatch, field, operator, value) {
+function applyEntityCondition(entityElemMatch, field, operator, value) {
   const subField = field.split('.')[2]
   const condition = buildCondition(operator, coerceValue(subField, operator, value))
   if (condition !== undefined) {
@@ -69,20 +80,24 @@ function applyEntityCondition (entityElemMatch, field, operator, value) {
   }
 }
 
-function applyRegularCondition (query, field, operator, value) {
+function applyRegularCondition(query, field, operator, value) {
   const mongoField = resolveMongoField(field)
   const condition = buildCondition(operator, coerceValue(mongoField, operator, value))
   if (condition === undefined) {
     return
   }
-  if (typeof query[mongoField] === 'object' && query[mongoField] !== null && typeof condition === 'object') {
+  if (
+    typeof query[mongoField] === 'object' &&
+    query[mongoField] !== null &&
+    typeof condition === 'object'
+  ) {
     Object.assign(query[mongoField], condition)
   } else {
     query[mongoField] = condition
   }
 }
 
-function isValidCondition ({ field, operator, value }) {
+function isValidCondition({ field, operator, value }) {
   if (field === 'datetime' && dateCoercibleOperators.has(operator)) {
     const d = new Date(value)
     if (Number.isNaN(d.getTime())) {
@@ -92,7 +107,7 @@ function isValidCondition ({ field, operator, value }) {
   return true
 }
 
-function buildConditionsQuery (conditions) {
+function buildConditionsQuery(conditions) {
   const query = {}
   const entityElemMatch = {}
 
@@ -113,30 +128,31 @@ function buildConditionsQuery (conditions) {
 
 export { buildConditionsQuery }
 
-export async function searchEvents ({ conditions = [], page, pageSize }) {
+export async function searchEvents({ conditions = [], page, pageSize }) {
   const { collections } = getMongoDb()
   const { audit: auditCollection } = collections
 
   const query = buildConditionsQuery(conditions)
   const skip = (page - 1) * pageSize
 
-  const [result] = await auditCollection.aggregate([
-    { $match: query },
-    { $sort: { received: -1 } },
-    {
-      $facet: {
-        total: [{ $count: 'count' }],
-        events: [
-          { $skip: skip },
-          { $limit: pageSize },
-          { $project: { _id: 0, received: 0 } }
-        ]
+  const [result] = await auditCollection
+    .aggregate(
+      [
+        { $match: query },
+        { $sort: { received: -1 } },
+        {
+          $facet: {
+            total: [{ $count: 'count' }],
+            events: [{ $skip: skip }, { $limit: pageSize }, { $project: { _id: 0, received: 0 } }]
+          }
+        }
+      ],
+      {
+        readPreference: 'secondaryPreferred',
+        maxTimeMS
       }
-    }
-  ], {
-    readPreference: 'secondaryPreferred',
-    maxTimeMS
-  }).toArray()
+    )
+    .toArray()
 
   return {
     events: result.events,

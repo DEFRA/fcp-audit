@@ -3,13 +3,13 @@ import { Writable } from 'node:stream'
 import { pino } from 'pino'
 
 /*
-Using an actual pino instance for these tests so it is possible to check the context added to log messages,
-rather then just the context passed in at the time the message was logged.
+Using an actual pino instance for these tests so it is possible to check the context added to
+log messages, rather then just the context passed in at the time the message was logged.
 */
 const logs = []
 
 const stream = new Writable({
-  write (chunk, _, callback) {
+  write(chunk, _, callback) {
     // Pino logs JSON strings ending with newline
     logs.push(JSON.parse(chunk.toString()))
     callback()
@@ -99,7 +99,10 @@ describe('processEvent', () => {
 
   test('should save the event payload specific to the event type', async () => {
     await processEvent(testRawEvent)
-    expect(mockSaveEvent).toHaveBeenCalledWith(testEvent, { messageId: 'test-message-id', sentTimestamp: '1755525168000' })
+    expect(mockSaveEvent).toHaveBeenCalledWith(testEvent, {
+      messageId: 'test-message-id',
+      sentTimestamp: '1755525168000'
+    })
   })
 
   test('should transform the event into auditEvent and socEvent', async () => {
@@ -114,7 +117,10 @@ describe('processEvent', () => {
 
     await processEvent(testRawEvent)
 
-    expect(mockSaveEvent).toHaveBeenCalledWith(auditEvent, { messageId: 'test-message-id', sentTimestamp: '1755525168000' })
+    expect(mockSaveEvent).toHaveBeenCalledWith(auditEvent, {
+      messageId: 'test-message-id',
+      sentTimestamp: '1755525168000'
+    })
   })
 
   test('should send SOC event to SOC', async () => {
@@ -140,7 +146,10 @@ describe('processEvent', () => {
     vi.useRealTimers()
 
     expect(result).toBe(true)
-    expect(mockSaveEvent).toHaveBeenCalledWith(auditEvent, { messageId: 'test-message-id', sentTimestamp: Date.parse('2026-09-14T10:00:00.000Z') })
+    expect(mockSaveEvent).toHaveBeenCalledWith(auditEvent, {
+      messageId: 'test-message-id',
+      sentTimestamp: Date.parse('2026-09-14T10:00:00.000Z')
+    })
     expect(logs).toEqual(
       expect.arrayContaining([
         expect.objectContaining({

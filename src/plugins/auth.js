@@ -17,7 +17,7 @@ export const auth = {
   }
 }
 
-function getAuthOptions () {
+function getAuthOptions() {
   return {
     keys: {
       uri: `https://login.microsoftonline.com/${tenant}/discovery/v2.0/keys`
@@ -25,7 +25,10 @@ function getAuthOptions () {
     verify: {
       aud: false,
       sub: false,
-      iss: [`https://sts.windows.net/${tenant}/`, `https://login.microsoftonline.com/${tenant}/v2.0`], // Accept both v1.0 and v2.0 tokens
+      iss: [
+        `https://sts.windows.net/${tenant}/`,
+        `https://login.microsoftonline.com/${tenant}/v2.0`
+      ], // Accept both v1.0 and v2.0 tokens
       nbf: true,
       exp: true
     },
@@ -44,8 +47,11 @@ function getAuthOptions () {
       }
 
       // Check if token has any matching security groups
-      if (!tokenGroups.some(group => allowedGroupIds.includes(group))) {
-        return { isValid: false, errorMessage: 'Token does not belong to an authorized Security Group' }
+      if (!tokenGroups.some((group) => allowedGroupIds.includes(group))) {
+        return {
+          isValid: false,
+          errorMessage: 'Token does not belong to an authorized Security Group'
+        }
       }
 
       const credentials = {

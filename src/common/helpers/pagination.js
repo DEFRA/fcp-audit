@@ -1,4 +1,4 @@
-export function getPageLinks (request, page, pageSize) {
+export function getPageLinks(request, page, pageSize) {
   const buildUrl = (p, ps = pageSize) => {
     const u = new URL(request.url.href, request.server.info.uri)
     u.searchParams.set('page', p)

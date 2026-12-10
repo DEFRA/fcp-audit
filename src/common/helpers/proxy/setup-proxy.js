@@ -7,7 +7,7 @@ import Wreck from '@hapi/wreck'
  * That only applies to the global agents, so Wreck (used by @hapi/jwt for the JWKS lookup)
  * is pointed at them rather than its own agents.
  */
-export function setupProxy () {
+export function setupProxy() {
   Wreck.agents.https = https.globalAgent
   Wreck.agents.http = http.globalAgent
 }

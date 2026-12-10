@@ -27,7 +27,7 @@ vi.mock('../../../src/common/helpers/logging/logger.js', () => ({
   createLogger: () => ({ error: mockLoggerError, info: mockLoggerInfo })
 }))
 
-function configureMocks ({ topicArn = 'arn:aws:sns:eu-west-2:123456789012:audit-topic' } = {}) {
+function configureMocks({ topicArn = 'arn:aws:sns:eu-west-2:123456789012:audit-topic' } = {}) {
   mockConfigGet.mockImplementation((key) => {
     switch (key) {
       case 'serviceName':
@@ -42,14 +42,14 @@ function configureMocks ({ topicArn = 'arn:aws:sns:eu-west-2:123456789012:audit-
   })
 }
 
-async function loadPlugin (options) {
+async function loadPlugin(options) {
   vi.resetModules()
   configureMocks(options)
   const { apiAudit } = await import('../../../src/plugins/api-audit.js')
   return apiAudit
 }
 
-function buildRequest ({
+function buildRequest({
   apiAudit = { action: 'search' },
   path = '/audit/search',
   credentials = {},
@@ -73,7 +73,7 @@ function buildRequest ({
   }
 }
 
-function getExt (mockServer, type) {
+function getExt(mockServer, type) {
   return mockServer.ext.mock.calls.find(([extType]) => extType === type)[1]
 }
 
@@ -129,7 +129,11 @@ describe('api-audit plugin', () => {
     apiAudit.plugin.register(mockServer)
     const onPreResponse = getExt(mockServer, 'onPreResponse')
 
-    const query = { page: 1, pageSize: 20, conditions: [{ field: 'audit.status', operator: 'eq', value: 'success' }] }
+    const query = {
+      page: 1,
+      pageSize: 20,
+      conditions: [{ field: 'audit.status', operator: 'eq', value: 'success' }]
+    }
     const request = buildRequest({
       path: '/audit/search',
       apiAudit: { action: 'search' },
@@ -252,7 +256,13 @@ describe('api-audit plugin', () => {
     [
       'failure',
       'Boom error response',
-      { statusCode: 401, isBoom: true, output: { payload: { statusCode: 401, error: 'Unauthorized', message: 'Invalid credentials' } } }
+      {
+        statusCode: 401,
+        isBoom: true,
+        output: {
+          payload: { statusCode: 401, error: 'Unauthorized', message: 'Invalid credentials' }
+        }
+      }
     ]
   ])('should set audit status to "%s" for a %s', async (status, _desc, response) => {
     mockPublishAuditEvent.mockResolvedValue({})
@@ -285,7 +295,13 @@ describe('api-audit plugin', () => {
     const response = {
       statusCode: 400,
       isBoom: true,
-      output: { payload: { statusCode: 400, error: 'Bad Request', message: '"page" must be a positive number' } }
+      output: {
+        payload: {
+          statusCode: 400,
+          error: 'Bad Request',
+          message: '"page" must be a positive number'
+        }
+      }
     }
     onPreResponse(buildRequest({ response }), mockH)
 
@@ -304,7 +320,9 @@ describe('api-audit plugin', () => {
 
     onPreResponse(buildRequest({ response: { statusCode: 500, isBoom: false } }), mockH)
 
-    expect(mockPublishAuditEvent.mock.calls[0][0].audit.details.errorDetails).toEqual({ statusCode: 500 })
+    expect(mockPublishAuditEvent.mock.calls[0][0].audit.details.errorDetails).toEqual({
+      statusCode: 500
+    })
   })
 
   test.each([
@@ -326,16 +344,19 @@ describe('api-audit plugin', () => {
     ['/audit/summary', 'summary'],
     ['/audit/search', 'search'],
     ['/audit/download', 'download']
-  ])('should use the action configured via route options.plugins.apiAudit for %s', async (path, action) => {
-    mockPublishAuditEvent.mockResolvedValue({})
-    const apiAudit = await loadPlugin()
-    apiAudit.plugin.register(mockServer)
-    const onPreResponse = getExt(mockServer, 'onPreResponse')
+  ])(
+    'should use the action configured via route options.plugins.apiAudit for %s',
+    async (path, action) => {
+      mockPublishAuditEvent.mockResolvedValue({})
+      const apiAudit = await loadPlugin()
+      apiAudit.plugin.register(mockServer)
+      const onPreResponse = getExt(mockServer, 'onPreResponse')
 
-    onPreResponse(buildRequest({ path, apiAudit: { action } }), mockH)
+      onPreResponse(buildRequest({ path, apiAudit: { action } }), mockH)
 
-    expect(mockPublishAuditEvent.mock.calls[0][0].audit.entities[0].action).toBe(action)
-  })
+      expect(mockPublishAuditEvent.mock.calls[0][0].audit.entities[0].action).toBe(action)
+    }
+  )
 
   test('should default the audit entity to "audit" when not configured on the route', async () => {
     mockPublishAuditEvent.mockResolvedValue({})
@@ -354,7 +375,13 @@ describe('api-audit plugin', () => {
     apiAudit.plugin.register(mockServer)
     const onPreResponse = getExt(mockServer, 'onPreResponse')
 
-    onPreResponse(buildRequest({ path: '/audit/summary', apiAudit: { action: 'read', entity: 'audit-summary' } }), mockH)
+    onPreResponse(
+      buildRequest({
+        path: '/audit/summary',
+        apiAudit: { action: 'read', entity: 'audit-summary' }
+      }),
+      mockH
+    )
 
     expect(mockPublishAuditEvent.mock.calls[0][0].audit.entities[0].entity).toBe('audit-summary')
   })
@@ -381,7 +408,10 @@ describe('api-audit plugin', () => {
     onPreResponse(request, mockH)
 
     await vi.waitFor(() => {
-      expect(mockLoggerError).toHaveBeenCalledWith({ err: error }, 'Failed to publish API audit event')
+      expect(mockLoggerError).toHaveBeenCalledWith(
+        { err: error },
+        'Failed to publish API audit event'
+      )
     })
   })
 })

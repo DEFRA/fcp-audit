@@ -7,8 +7,12 @@ const mockSqsClient = {
 const mockProcessEvent = vi.fn()
 
 vi.mock('@aws-sdk/client-sqs', () => ({
-  ReceiveMessageCommand: vi.fn(function (params) { return { params } }),
-  DeleteMessageBatchCommand: vi.fn(function (params) { return { params } })
+  ReceiveMessageCommand: vi.fn(function (params) {
+    return { params }
+  }),
+  DeleteMessageBatchCommand: vi.fn(function (params) {
+    return { params }
+  })
 }))
 
 vi.mock('../../../src/common/helpers/sqs.js', () => ({
@@ -58,14 +62,16 @@ describe('consumeEvents', () => {
     const result = await consumeEvents()
     expect(result).toBe(false)
     expect(mockSqsClient.send).toHaveBeenCalledTimes(1)
-    expect(mockSqsClient.send).toHaveBeenCalledWith(expect.objectContaining({
-      params: expect.objectContaining({
-        QueueUrl: 'http://localhost:4566/000000000000/test-queue',
-        MaxNumberOfMessages: 10,
-        WaitTimeSeconds: 10,
-        MessageSystemAttributeNames: ['SentTimestamp'],
+    expect(mockSqsClient.send).toHaveBeenCalledWith(
+      expect.objectContaining({
+        params: expect.objectContaining({
+          QueueUrl: 'http://localhost:4566/000000000000/test-queue',
+          MaxNumberOfMessages: 10,
+          WaitTimeSeconds: 10,
+          MessageSystemAttributeNames: ['SentTimestamp']
+        })
       })
-    }))
+    )
   })
 
   test('should not process events if no event messages are received', async () => {
@@ -77,9 +83,7 @@ describe('consumeEvents', () => {
   })
 
   test('should process single event if one message received', async () => {
-    const testMessages = [
-      { MessageId: 'id-1', ReceiptHandle: 'receipt-1', Body: 'message-1' }
-    ]
+    const testMessages = [{ MessageId: 'id-1', ReceiptHandle: 'receipt-1', Body: 'message-1' }]
     mockProcessEvent.mockResolvedValue(true)
     mockSqsClient.send
       .mockResolvedValueOnce({ Messages: testMessages }) // ReceiveMessageCommand
@@ -89,14 +93,15 @@ describe('consumeEvents', () => {
     expect(mockSqsClient.send).toHaveBeenCalledTimes(2)
     expect(mockProcessEvent).toHaveBeenCalledTimes(1)
     expect(mockProcessEvent).toHaveBeenCalledWith(testMessages[0])
-    expect(mockSqsClient.send).toHaveBeenNthCalledWith(2, expect.objectContaining({
-      params: expect.objectContaining({
-        QueueUrl: 'http://localhost:4566/000000000000/test-queue',
-        Entries: [
-          { Id: 'id-1', ReceiptHandle: 'receipt-1' }
-        ]
+    expect(mockSqsClient.send).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        params: expect.objectContaining({
+          QueueUrl: 'http://localhost:4566/000000000000/test-queue',
+          Entries: [{ Id: 'id-1', ReceiptHandle: 'receipt-1' }]
+        })
       })
-    }))
+    )
   })
 
   test('should batch delete message from SQS after successful processing', async () => {
@@ -108,14 +113,15 @@ describe('consumeEvents', () => {
     const result = await consumeEvents()
     expect(result).toBe(true)
     expect(mockSqsClient.send).toHaveBeenCalledTimes(2)
-    expect(mockSqsClient.send).toHaveBeenNthCalledWith(2, expect.objectContaining({
-      params: expect.objectContaining({
-        QueueUrl: 'http://localhost:4566/000000000000/test-queue',
-        Entries: [
-          { Id: 'id-1', ReceiptHandle: 'receipt-1' }
-        ]
+    expect(mockSqsClient.send).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        params: expect.objectContaining({
+          QueueUrl: 'http://localhost:4566/000000000000/test-queue',
+          Entries: [{ Id: 'id-1', ReceiptHandle: 'receipt-1' }]
+        })
       })
-    }))
+    )
   })
 
   test('should process multiple events if multiple messages received', async () => {
@@ -179,9 +185,7 @@ describe('consumeEvents', () => {
     expect(mockSqsClient.send).toHaveBeenCalledTimes(2) // One receive, one delete
     expect(mockSqsClient.send.mock.calls[1][0].params).toEqual({
       QueueUrl: 'http://localhost:4566/000000000000/test-queue',
-      Entries: [
-        { Id: 'id-2', ReceiptHandle: 'receipt-2' }
-      ]
+      Entries: [{ Id: 'id-2', ReceiptHandle: 'receipt-2' }]
     })
   })
 

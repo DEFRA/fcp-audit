@@ -24,14 +24,19 @@ describe('validateEvent', () => {
   test('should validate all event payload properties against schema allowing unknown properties', async () => {
     mockSchemaValidate.mockReturnValue({ error: null, value: testEvent })
     await validateEvent(testEvent)
-    expect(mockSchemaValidate).toHaveBeenCalledWith(testEvent, { abortEarly: false, allowUnknown: true })
+    expect(mockSchemaValidate).toHaveBeenCalledWith(testEvent, {
+      abortEarly: false,
+      allowUnknown: true
+    })
   })
 
   test('should throw error if event validation fails', async () => {
     const validationError = new Error('Validation failed')
     mockSchemaValidate.mockReturnValueOnce({ error: validationError })
 
-    await expect(validateEvent(testEvent)).rejects.toThrow(`Event is invalid, ${validationError.message}`)
+    await expect(validateEvent(testEvent)).rejects.toThrow(
+      `Event is invalid, ${validationError.message}`
+    )
   })
 
   test('should remove null security property after validation', async () => {

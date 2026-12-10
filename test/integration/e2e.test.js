@@ -1,5 +1,9 @@
 import { describe, beforeEach, beforeAll, afterAll, test, expect, vi } from 'vitest'
-import { createMongoDbConnection, closeMongoDbConnection, getMongoDb } from '../../src/common/helpers/mongodb.js'
+import {
+  createMongoDbConnection,
+  closeMongoDbConnection,
+  getMongoDb
+} from '../../src/common/helpers/mongodb.js'
 import { config } from '../../src/config/config.js'
 import { clearAllCollections } from '../helpers/mongo.js'
 import { createSqsFormatEventMessage } from '../helpers/sqs.js'
@@ -57,6 +61,8 @@ describe('audit event scenarios', () => {
     const savedMessages = await collections.audit.find({}).toArray()
     expect(savedMessages).toHaveLength(0)
     expect(mockAudit).toHaveBeenCalledTimes(1)
-    expect(mockAudit).toHaveBeenCalledWith(expect.objectContaining({ pmccode: event.security.pmccode }))
+    expect(mockAudit).toHaveBeenCalledWith(
+      expect.objectContaining({ pmccode: event.security.pmccode })
+    )
   })
 })

@@ -13,6 +13,6 @@ export const mongoTimeout = {
 
         return h.continue
       })
-    },
-  },
+    }
+  }
 }

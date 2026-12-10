@@ -31,7 +31,7 @@ describe('getClientIp', () => {
   })
 })
 
-function buildRequest ({ headers = {}, remoteAddress = '127.0.0.1' } = {}) {
+function buildRequest({ headers = {}, remoteAddress = '127.0.0.1' } = {}) {
   return { headers, info: { remoteAddress } }
 }
 
@@ -80,7 +80,9 @@ describe('getEndUserIpAddress', () => {
   })
 
   test('takes only the first address when x-forwarded-for has multiple hops', () => {
-    const request = buildRequest({ headers: { 'x-forwarded-for': '203.0.113.5, 10.0.0.1, 10.0.0.2' } })
+    const request = buildRequest({
+      headers: { 'x-forwarded-for': '203.0.113.5, 10.0.0.1, 10.0.0.2' }
+    })
     expect(getEndUserIpAddress(request)).toBe('203.0.113.5')
   })
 })

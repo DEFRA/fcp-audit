@@ -1,5 +1,9 @@
 import { describe, beforeEach, beforeAll, afterAll, test, expect } from 'vitest'
-import { createMongoDbConnection, closeMongoDbConnection, getMongoDb } from '../../../../src/common/helpers/mongodb.js'
+import {
+  createMongoDbConnection,
+  closeMongoDbConnection,
+  getMongoDb
+} from '../../../../src/common/helpers/mongodb.js'
 import { config } from '../../../../src/config/config.js'
 import { searchEvents } from '../../../../src/events/search.js'
 import { clearAllCollections } from '../../../helpers/mongo.js'
@@ -88,7 +92,9 @@ describe('searchEvents', () => {
     collections = mongoDb.collections
 
     await clearAllCollections(collections)
-    await collections.audit.insertMany(seedEvents.map((e, i) => ({ ...e, received: new Date(2025, i, 1) })))
+    await collections.audit.insertMany(
+      seedEvents.map((e, i) => ({ ...e, received: new Date(2025, i, 1) }))
+    )
   })
 
   beforeEach(async () => {
@@ -107,45 +113,73 @@ describe('searchEvents', () => {
   })
 
   test('eq operator matches exact application', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'application', operator: 'eq', value: 'OTHER' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'application', operator: 'eq', value: 'OTHER' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(1)
     expect(result.events[0].application).toBe('OTHER')
   })
 
   test('ne operator excludes matching events', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'application', operator: 'ne', value: 'OTHER' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'application', operator: 'ne', value: 'OTHER' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(4)
-    expect(result.events.every(e => e.application !== 'OTHER')).toBe(true)
+    expect(result.events.every((e) => e.application !== 'OTHER')).toBe(true)
   })
 
   test('contains operator matches partial application', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'application', operator: 'contains', value: 'FCP' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'application', operator: 'contains', value: 'FCP' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(4)
-    expect(result.events.every(e => e.application.startsWith('FCP'))).toBe(true)
+    expect(result.events.every((e) => e.application.startsWith('FCP'))).toBe(true)
   })
 
   test('notContains operator excludes partial match', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'application', operator: 'notContains', value: 'FCP' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'application', operator: 'notContains', value: 'FCP' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(1)
     expect(result.events[0].application).toBe('OTHER')
   })
 
   test('gt operator on datetime returns events after threshold', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'datetime', operator: 'gt', value: '2025-03-31T23:59:59.999Z' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'datetime', operator: 'gt', value: '2025-03-31T23:59:59.999Z' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(2)
-    expect(result.events.every(e => new Date(e.datetime) > new Date('2025-03-31T23:59:59.999Z'))).toBe(true)
+    expect(
+      result.events.every((e) => new Date(e.datetime) > new Date('2025-03-31T23:59:59.999Z'))
+    ).toBe(true)
   })
 
   test('lt operator on datetime returns events before threshold', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'datetime', operator: 'lt', value: '2025-02-28T23:59:59.999Z' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'datetime', operator: 'lt', value: '2025-02-28T23:59:59.999Z' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(2)
-    expect(result.events.every(e => new Date(e.datetime) < new Date('2025-02-28T23:59:59.999Z'))).toBe(true)
+    expect(
+      result.events.every((e) => new Date(e.datetime) < new Date('2025-02-28T23:59:59.999Z'))
+    ).toBe(true)
   })
 
   test('entity sub-field conditions use elemMatch', async () => {
@@ -164,28 +198,44 @@ describe('searchEvents', () => {
   })
 
   test('entity entityid condition returns correct event', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'audit.entities.entityid', operator: 'eq', value: 'PAY-005' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'audit.entities.entityid', operator: 'eq', value: 'PAY-005' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(1)
     expect(result.events[0].audit.entities[0].entityid).toBe('PAY-005')
   })
 
   test('details custom property condition', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'details.specialField', operator: 'eq', value: 'uniqueValue' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'details.specialField', operator: 'eq', value: 'uniqueValue' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(1)
     expect(result.events[0].audit.details.specialField).toBe('uniqueValue')
   })
 
   test('details custom property contains operator', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'details.customKey', operator: 'contains', value: 'alph' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'details.customKey', operator: 'contains', value: 'alph' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(1)
     expect(result.events[0].audit.details.customKey).toBe('alpha')
   })
 
   test('audit.status field condition', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'audit.status', operator: 'eq', value: 'failure' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'audit.status', operator: 'eq', value: 'failure' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(1)
     expect(result.events[0].audit.status).toBe('failure')
@@ -217,21 +267,31 @@ describe('searchEvents', () => {
     })
 
     expect(result.total).toBe(2)
-    expect(result.events.every(e => {
-      const d = new Date(e.datetime)
-      return d > new Date('2025-01-31T23:59:59.999Z') && d < new Date('2025-03-31T23:59:59.999Z')
-    })).toBe(true)
+    expect(
+      result.events.every((e) => {
+        const d = new Date(e.datetime)
+        return d > new Date('2025-01-31T23:59:59.999Z') && d < new Date('2025-03-31T23:59:59.999Z')
+      })
+    ).toBe(true)
   })
 
   test('pagination page 2 with pageSize 2 returns 2 events but total is 4', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'application', operator: 'contains', value: 'FCP' }], page: 2, pageSize: 2 })
+    const result = await searchEvents({
+      conditions: [{ field: 'application', operator: 'contains', value: 'FCP' }],
+      page: 2,
+      pageSize: 2
+    })
 
     expect(result.total).toBe(4)
     expect(result.events).toHaveLength(2)
   })
 
   test('condition with invalid date value is skipped', async () => {
-    const result = await searchEvents({ conditions: [{ field: 'datetime', operator: 'gt', value: 'not-a-date' }], page: 1, pageSize: 20 })
+    const result = await searchEvents({
+      conditions: [{ field: 'datetime', operator: 'gt', value: 'not-a-date' }],
+      page: 1,
+      pageSize: 20
+    })
 
     expect(result.total).toBe(5)
   })
@@ -259,7 +319,11 @@ describe('searchEvents', () => {
     })
 
     test('contains operator with regex special characters matches literally', async () => {
-      const result = await searchEvents({ conditions: [{ field: 'application', operator: 'contains', value: 'FCP+001' }], page: 1, pageSize: 20 })
+      const result = await searchEvents({
+        conditions: [{ field: 'application', operator: 'contains', value: 'FCP+001' }],
+        page: 1,
+        pageSize: 20
+      })
 
       expect(result.total).toBe(1)
       expect(result.events[0].application).toBe('FCP+001')

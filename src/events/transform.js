@@ -1,11 +1,11 @@
-export function transformEvent (event) {
+export function transformEvent(event) {
   return {
     auditEvent: event.audit && createAuditEvent(event),
     socEvent: event.security && createSocEvent(event)
   }
 }
 
-function createAuditEvent (event) {
+function createAuditEvent(event) {
   return {
     user: event.user,
     sessionid: event.sessionid,
@@ -20,7 +20,7 @@ function createAuditEvent (event) {
   }
 }
 
-function createSocEvent (event) {
+function createSocEvent(event) {
   return {
     user: event.user,
     sessionid: event.sessionid,

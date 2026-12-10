@@ -61,7 +61,10 @@ describe('auth plugin', () => {
           verify: expect.objectContaining({
             aud: false,
             sub: false,
-            iss: ['https://sts.windows.net/test-tenant-id/', 'https://login.microsoftonline.com/test-tenant-id/v2.0'],
+            iss: [
+              'https://sts.windows.net/test-tenant-id/',
+              'https://login.microsoftonline.com/test-tenant-id/v2.0'
+            ],
             nbf: true,
             exp: true
           }),
@@ -114,7 +117,9 @@ describe('auth plugin', () => {
       await authWithCustomTenant.plugin.register(newMockServer)
 
       const authOptions = newMockServer.auth.strategy.mock.calls[0][2]
-      expect(authOptions.keys.uri).toBe('https://login.microsoftonline.com/my-custom-tenant/discovery/v2.0/keys')
+      expect(authOptions.keys.uri).toBe(
+        'https://login.microsoftonline.com/my-custom-tenant/discovery/v2.0/keys'
+      )
     })
 
     test('should accept both v1.0 and v2.0 token issuers', async () => {
@@ -347,9 +352,11 @@ describe('auth plugin', () => {
 
       const result = await validateFunction(artifacts, mockRequest, mockH)
 
-      expect(result.credentials).toEqual(expect.objectContaining({
-        sid: 'sid-123'
-      }))
+      expect(result.credentials).toEqual(
+        expect.objectContaining({
+          sid: 'sid-123'
+        })
+      )
     })
 
     test('should reject token with empty groups array', async () => {
