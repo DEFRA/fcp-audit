@@ -5,19 +5,25 @@ import { getSummary } from '../events/summary.js'
 import { searchEvents, ALLOWED_FIELDS, CUSTOM_FIELD_PATTERN } from '../events/search.js'
 import { getDownloadStream } from '../events/download.js'
 
+const MAX_PAGE_SIZE = 100
+const DEFAULT_PAGE_SIZE = 20
+const MAX_FIELD_LENGTH = 120
+const MAX_VALUE_LENGTH = 500
+const MAX_CONDITIONS = 20
+
 const paginationSchema = {
   page: Joi.number().integer().min(1).default(1).description('The page number for pagination'),
   pageSize: Joi.number()
     .integer()
     .min(1)
-    .max(100)
-    .default(20)
+    .max(MAX_PAGE_SIZE)
+    .default(DEFAULT_PAGE_SIZE)
     .description('The number of items per page for pagination')
 }
 
 const conditionItemSchema = Joi.object({
   field: Joi.string()
-    .max(120)
+    .max(MAX_FIELD_LENGTH)
     .custom((value, helpers) => {
       if (!ALLOWED_FIELDS.has(value) && !CUSTOM_FIELD_PATTERN.test(value)) {
         return helpers.error('any.invalid')
@@ -26,7 +32,7 @@ const conditionItemSchema = Joi.object({
     })
     .required(),
   operator: Joi.string().valid('eq', 'ne', 'lt', 'gt', 'contains', 'notContains').required(),
-  value: Joi.string().min(1).max(500).required()
+  value: Joi.string().min(1).max(MAX_VALUE_LENGTH).required()
 })
 
 const api = [
@@ -88,7 +94,7 @@ const api = [
         query: {
           conditions: Joi.array()
             .items(conditionItemSchema)
-            .max(20)
+            .max(MAX_CONDITIONS)
             .custom((conditions, helpers) => {
               const entitySubFields = [
                 'audit.entities.entity',
@@ -131,7 +137,7 @@ const api = [
       },
       validate: {
         query: {
-          conditions: Joi.array().items(conditionItemSchema).max(20).optional()
+          conditions: Joi.array().items(conditionItemSchema).max(MAX_CONDITIONS).optional()
         }
       }
     },
