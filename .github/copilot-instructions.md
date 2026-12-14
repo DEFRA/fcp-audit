@@ -173,7 +173,7 @@ npm run docker:test:watch    # TDD mode
 ### Debugging
 
 ```bash
-npm run dev:debug            # Debugger listening on 0.0.0.0:9229
+npm run dev:debug            # Debugger listening on 127.0.0.1:9229
 ```
 
 ## Testing Guidelines
