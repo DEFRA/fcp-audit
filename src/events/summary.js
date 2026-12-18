@@ -3,7 +3,7 @@ import { config } from '../config/config.js'
 
 const maxTimeMS = config.get('mongo.maxTimeMS')
 
-export async function getSummary() {
+export async function getSummary () {
   const { collections } = getMongoDb()
   const { audit: auditCollection } = collections
 

@@ -35,18 +35,18 @@ const entitySubFields = new Set([
 ])
 const dateCoercibleOperators = new Set(['eq', 'ne', 'lt', 'gt'])
 
-function escapeRegex(value) {
+function escapeRegex (value) {
   return value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
 }
 
-function coerceValue(field, operator, value) {
+function coerceValue (field, operator, value) {
   if (field === 'datetime' && dateCoercibleOperators.has(operator)) {
     return new Date(value)
   }
   return value
 }
 
-function buildCondition(operator, value) {
+function buildCondition (operator, value) {
   switch (operator) {
     case 'eq':
       return { $eq: value }
@@ -65,14 +65,14 @@ function buildCondition(operator, value) {
   }
 }
 
-function resolveMongoField(field) {
+function resolveMongoField (field) {
   if (field.startsWith('details.')) {
     return `audit.${field}`
   }
   return field
 }
 
-function applyEntityCondition(entityElemMatch, field, operator, value) {
+function applyEntityCondition (entityElemMatch, field, operator, value) {
   const subField = field.split('.')[2]
   const condition = buildCondition(operator, coerceValue(subField, operator, value))
   if (condition !== undefined) {
@@ -80,7 +80,7 @@ function applyEntityCondition(entityElemMatch, field, operator, value) {
   }
 }
 
-function applyRegularCondition(query, field, operator, value) {
+function applyRegularCondition (query, field, operator, value) {
   const mongoField = resolveMongoField(field)
   const condition = buildCondition(operator, coerceValue(mongoField, operator, value))
   if (condition === undefined) {
@@ -97,7 +97,7 @@ function applyRegularCondition(query, field, operator, value) {
   }
 }
 
-function isValidCondition({ field, operator, value }) {
+function isValidCondition ({ field, operator, value }) {
   if (field === 'datetime' && dateCoercibleOperators.has(operator)) {
     const d = new Date(value)
     if (Number.isNaN(d.getTime())) {
@@ -107,7 +107,7 @@ function isValidCondition({ field, operator, value }) {
   return true
 }
 
-function buildConditionsQuery(conditions) {
+function buildConditionsQuery (conditions) {
   const query = {}
   const entityElemMatch = {}
 
@@ -128,7 +128,7 @@ function buildConditionsQuery(conditions) {
 
 export { buildConditionsQuery }
 
-export async function searchEvents({ conditions = [], page, pageSize }) {
+export async function searchEvents ({ conditions = [], page, pageSize }) {
   const { collections } = getMongoDb()
   const { audit: auditCollection } = collections
 

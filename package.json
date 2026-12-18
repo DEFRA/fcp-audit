@@ -59,10 +59,10 @@
   },
   "devDependencies": {
     "@vitest/coverage-v8": "4.1.12",
-    "eslint": "9.29.0",
+    "eslint": "10.16.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
-    "neostandard": "0.12.1",
+    "neostandard": "0.14.2",
     "prettier": "3.10.1",
     "vitest": "4.1.12"
   },
