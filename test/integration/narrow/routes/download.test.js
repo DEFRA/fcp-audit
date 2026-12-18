@@ -19,8 +19,8 @@ const { createServer } = await import('../../../../src/server.js')
 
 let server
 
-function makeCsvReadable(csvString) {
-  const r = new Readable({ read() {} })
+function makeCsvReadable (csvString) {
+  const r = new Readable({ read () {} })
   r.push(csvString)
   r.push(null)
   return r

@@ -30,7 +30,7 @@ export const mongoDb = {
   options: config.get('mongo')
 }
 
-export async function createMongoDbConnection(options) {
+export async function createMongoDbConnection (options) {
   if (!mongo.client || !mongo.db) {
     mongo.client = await MongoClient.connect(options.mongoUrl, {
       ...options.mongoOptions
@@ -46,7 +46,7 @@ export async function createMongoDbConnection(options) {
   }
 }
 
-export async function closeMongoDbConnection() {
+export async function closeMongoDbConnection () {
   try {
     await mongo.client?.close(true)
   } finally {
@@ -57,11 +57,11 @@ export async function closeMongoDbConnection() {
   }
 }
 
-export function getMongoDb() {
+export function getMongoDb () {
   return { client: mongo.client, db: mongo.db, collections: mongo.collections }
 }
 
-async function createIndexes(db) {
+async function createIndexes (db) {
   await db
     .collection(AUDIT_COLLECTION_NAME)
     .createIndex({ type: 1, received: -1 }, { name: 'events_type_by_received' })
@@ -76,7 +76,7 @@ async function createIndexes(db) {
     .createIndex({ application: 1, component: 1 }, { name: 'events_by_app_component' })
 }
 
-export async function configureGlobalTtlIndexes(db) {
+export async function configureGlobalTtlIndexes (db) {
   const globalTtl = config.get('data.globalTtl')
 
   if (globalTtl) {
@@ -91,7 +91,7 @@ export async function configureGlobalTtlIndexes(db) {
   }
 }
 
-async function upsertTtlIndex(collection, indexSpec, indexName, expireAfterSeconds) {
+async function upsertTtlIndex (collection, indexSpec, indexName, expireAfterSeconds) {
   const indexes = await collection.indexes()
   const existing = indexes.find((index) => index.name === indexName)
 
@@ -105,7 +105,7 @@ async function upsertTtlIndex(collection, indexSpec, indexName, expireAfterSecon
   await collection.createIndex(indexSpec, { name: indexName, expireAfterSeconds })
 }
 
-async function removeTtlIndexes(db) {
+async function removeTtlIndexes (db) {
   const collections = await db.listCollections().toArray()
   const ttlIndexesToRemove = [{ collection: AUDIT_COLLECTION_NAME, indexName: 'events_ttl' }]
 

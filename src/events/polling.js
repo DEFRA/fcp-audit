@@ -17,7 +17,7 @@ let processing = false
 let pollTimeout = null
 let enabled = false
 
-export function startPolling() {
+export function startPolling () {
   if (enabled) {
     return
   }
@@ -27,7 +27,7 @@ export function startPolling() {
   pollForEvents()
 }
 
-export function stopPolling() {
+export function stopPolling () {
   if (!enabled) {
     return
   }
@@ -42,7 +42,7 @@ export function stopPolling() {
   logger.info('Event polling stopped')
 }
 
-export async function pollForEvents() {
+export async function pollForEvents () {
   if (processing || !enabled) {
     return
   }

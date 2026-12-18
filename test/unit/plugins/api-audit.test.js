@@ -27,7 +27,7 @@ vi.mock('../../../src/common/helpers/logging/logger.js', () => ({
   createLogger: () => ({ error: mockLoggerError, info: mockLoggerInfo })
 }))
 
-function configureMocks({ topicArn = 'arn:aws:sns:eu-west-2:123456789012:audit-topic' } = {}) {
+function configureMocks ({ topicArn = 'arn:aws:sns:eu-west-2:123456789012:audit-topic' } = {}) {
   mockConfigGet.mockImplementation((key) => {
     switch (key) {
       case 'serviceName':
@@ -42,14 +42,14 @@ function configureMocks({ topicArn = 'arn:aws:sns:eu-west-2:123456789012:audit-t
   })
 }
 
-async function loadPlugin(options) {
+async function loadPlugin (options) {
   vi.resetModules()
   configureMocks(options)
   const { apiAudit } = await import('../../../src/plugins/api-audit.js')
   return apiAudit
 }
 
-function buildRequest({
+function buildRequest ({
   apiAudit = { action: 'search' },
   path = '/audit/search',
   credentials = {},
@@ -73,7 +73,7 @@ function buildRequest({
   }
 }
 
-function getExt(mockServer, type) {
+function getExt (mockServer, type) {
   return mockServer.ext.mock.calls.find(([extType]) => extType === type)[1]
 }
 
