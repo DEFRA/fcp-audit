@@ -1,22 +1,17 @@
-import neostandard from 'neostandard'
+import { globalIgnores } from 'eslint/config'
+import { neostandard, resolveIgnoresFromGitignore } from 'neostandard'
+import vitest from '@vitest/eslint-plugin'
 
 export default [
-  // Style rules are left to prettier (see prettier.config.js)
-  ...neostandard({ noStyle: true }),
+  globalIgnores(resolveIgnoresFromGitignore()),
+  ...neostandard(),
   {
+    files: ['**/*.test.{js,mjs,cjs}', '**/*.spec.{js,mjs,cjs}'],
+    plugins: { vitest },
     rules: {
-      // Matches prettier printWidth; prettier can't wrap comments, strings or
-      // single-specifier imports
-      'max-len': [
+      'vitest/consistent-test-it': [
         'error',
-        {
-          code: 100,
-          ignoreUrls: true,
-          ignoreStrings: true,
-          ignoreTemplateLiterals: true,
-          ignoreRegExpLiterals: true,
-          ignorePattern: String.raw`^import\s.+\sfrom\s.+;?$`
-        }
+        { fn: 'test', withinDescribe: 'test' }
       ]
     }
   }

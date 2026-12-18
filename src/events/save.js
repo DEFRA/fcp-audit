@@ -3,7 +3,7 @@ import { config } from '../config/config.js'
 
 const maxTimeMS = config.get('mongo.maxTimeMS')
 
-export async function saveEvent(auditEvent, messageContext) {
+export async function saveEvent (auditEvent, messageContext) {
   const { collections } = getMongoDb()
   const { audit: auditCollection } = collections
 
@@ -17,7 +17,7 @@ export async function saveEvent(auditEvent, messageContext) {
   )
 }
 
-export function generateAuditId({ messageId, sentTimestamp }) {
+export function generateAuditId ({ messageId, sentTimestamp }) {
   // SQS only guarantees MessageId is unique "for an extended period of time", not forever.
   // Although practically unlikely, it is theoretically possible for a collision to occur,
   // given this guarantee. Prefixing with the timestamp the message was sent adds an

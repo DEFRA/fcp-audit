@@ -1,13 +1,56 @@
 version: 2
-updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
-    schedule:
-      interval: 'daily'
-    open-pull-requests-limit: 0
 
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+updates:
+  - package-ecosystem: npm
+    directory: /
+    open-pull-requests-limit: 10
+
+    groups:
+      lint:
+        patterns:
+          - 'eslint'
+          - 'eslint-*'
+          - '@eslint/*'
+          - '@stylistic/*'
+          - '@typescript-eslint/*'
+          - '@graphql-eslint/*'
+          - '@vitest/eslint-plugin'
+          - 'neostandard'
+          - 'globals'
+          - 'prettier'
+          - 'knip'
+          - 'dependency-cruiser'
+
+      tools:
+        patterns:
+          - 'husky'
+          - 'nodemon'
+          - 'dotenv-cli'
+
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+
     schedule:
-      interval: 'daily'
-    open-pull-requests-limit: 0
+      interval: weekly
+      day: monday
+      time: '10:30'
+      timezone: 'Europe/London'
+
+    cooldown:
+      default-days: 7
+
+    versioning-strategy: increase
+
+  - package-ecosystem: github-actions
+    directory: /
+
+    schedule:
+      interval: weekly
+      day: monday
+      time: '10:30'
+      timezone: 'Europe/London'
+
+    cooldown:
+      default-days: 7

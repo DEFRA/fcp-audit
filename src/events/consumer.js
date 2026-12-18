@@ -12,7 +12,7 @@ const receiveParams = {
   MessageSystemAttributeNames: ['SentTimestamp']
 }
 
-export async function consumeEvents() {
+export async function consumeEvents () {
   const { Messages } = await sqsClient.send(new ReceiveMessageCommand(receiveParams))
 
   if (Array.isArray(Messages) && Messages.length > 0) {

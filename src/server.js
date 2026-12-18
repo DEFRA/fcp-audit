@@ -20,7 +20,7 @@ import { apiAudit } from './plugins/api-audit.js'
 import { polling } from './common/helpers/polling.js'
 import { runHealthChecks } from './common/helpers/health/index.js'
 
-async function createServer() {
+async function createServer () {
   setupProxy()
   const server = Hapi.server({
     host: config.get('host'),
