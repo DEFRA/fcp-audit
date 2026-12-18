@@ -24,7 +24,8 @@
     "docker:test:proxy": "./scripts/test-proxy.sh",
     "check:synthetic-ids": "sfd-id-check --staged",
     "format": "prettier --log-level warn --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "knip": "knip --treat-config-hints-as-errors"
   },
   "author": "Defra DDTS",
   "contributors": [
@@ -47,7 +48,6 @@
     "@hapi/wreck": "18.1.2",
     "apiv": "1.4.1",
     "aws-embedded-metrics": "4.2.0",
-    "aws4": "1.13.2",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
     "hapi-pino": "13.0.0",
@@ -65,6 +65,7 @@
     "eslint": "10.16.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
+    "knip": "6.55.0",
     "neostandard": "0.14.2",
     "prettier": "3.10.2",
     "vitest": "4.1.12"
