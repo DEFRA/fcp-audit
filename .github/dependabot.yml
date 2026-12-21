@@ -19,7 +19,6 @@ updates:
           - 'globals'
           - 'prettier'
           - 'knip'
-          - 'dependency-cruiser'
 
       tools:
         patterns:

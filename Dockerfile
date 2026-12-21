@@ -1,4 +1,4 @@
-ARG PARENT_VERSION=3.2.8-node24.22.3
+ARG PARENT_VERSION=3.2.13-node24.24.0
 ARG PORT=3004
 ARG PORT_DEBUG=9229
 
@@ -12,7 +12,7 @@ ENV PORT=${PORT}
 EXPOSE ${PORT} ${PORT_DEBUG}
 
 COPY --chown=node:node package*.json .npmrc ./
-RUN npm install
+RUN npm ci --ignore-scripts
 COPY --chown=node:node . .
 
 CMD [ "npm", "run", "dev" ]
@@ -27,10 +27,10 @@ USER root
 RUN apk add --no-cache curl
 
 # Copy application code as root
-COPY --from=development --chown=root:root /home/node/package*.json .
+COPY --from=development --chown=root:root /home/node/package*.json /home/node/.npmrc .
 COPY --from=development --chown=root:root /home/node/src ./src
 
-RUN npm ci --omit=dev
+RUN npm ci --ignore-scripts --omit=dev
 
 # Remove write permissions
 RUN chmod -R a-w /home/node

@@ -16,6 +16,7 @@ jobs:
     name: Run Pull Request Checks
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pull-requests: write
     steps:
       - name: Checkout code
@@ -32,6 +33,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
+
+      - name: Audit dependencies
+        continue-on-error: true
+        run: npm audit --include=dev --audit-level=low
 
       - name: Code quality checks
         run: npm run check
@@ -63,5 +68,6 @@ jobs:
       - name: Dependency Review
         uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
         with:
-          fail-on-severity: moderate
+          fail-on-severity: low
+          fail-on-scopes: runtime, development, unknown
           comment-summary-in-pr: always
