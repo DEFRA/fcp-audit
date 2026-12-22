@@ -1,0 +1,6 @@
+{
+  // Git hook setup and dynamically loaded logging transports.
+  "ignoreDependencies": ["husky", "pino-pretty"],
+  // Additional runtime or developer entry points.
+  "entry": ["scripts/send-test-event.js"]
+}

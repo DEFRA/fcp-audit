@@ -146,7 +146,7 @@ const buildAuditDetails = () => {
 const buildAuditObject = (rand) => {
   if (!rand) {
     return {
-      entities: [{ entity: 'application', action: 'created', entityid: 'APP-1234567890' }], //sfd-id-check: allow
+      entities: [{ entity: 'application', action: 'created', entityid: 'APP-1234567890' }], // sfd-id-check: allow
       accounts: { sbi: '123456789' },
       status: 'success'
     }

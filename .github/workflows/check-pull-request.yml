@@ -16,6 +16,7 @@ jobs:
     name: Run Pull Request Checks
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pull-requests: write
     steps:
       - name: Checkout code
@@ -23,6 +24,13 @@ jobs:
 
       - name: Check for real-looking CRNs and SBIs
         uses: DEFRA/fcp-sfd-core/.github/actions/check-synthetic-ids@95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939 # main
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
+        with:
+          fail-on-severity: low
+          fail-on-scopes: runtime, development, unknown
+          comment-summary-in-pr: always
 
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -33,8 +41,12 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
-      - name: Lint code
-        run: npm run lint
+      - name: Audit dependencies
+        continue-on-error: true
+        run: npm audit --include=dev --audit-level=low
+
+      - name: Code quality checks
+        run: npm run check
 
       - name: Create Coverage Directory
         run: mkdir -p -m 777 coverage
@@ -59,9 +71,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-
-      - name: Dependency Review
-        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
-        with:
-          fail-on-severity: moderate
-          comment-summary-in-pr: always

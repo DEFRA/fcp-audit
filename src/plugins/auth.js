@@ -17,7 +17,7 @@ export const auth = {
   }
 }
 
-function getAuthOptions() {
+function getAuthOptions () {
   return {
     keys: {
       uri: `https://login.microsoftonline.com/${tenant}/discovery/v2.0/keys`

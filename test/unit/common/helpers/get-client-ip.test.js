@@ -31,7 +31,7 @@ describe('getClientIp', () => {
   })
 })
 
-function buildRequest({ headers = {}, remoteAddress = '127.0.0.1' } = {}) {
+function buildRequest ({ headers = {}, remoteAddress = '127.0.0.1' } = {}) {
   return { headers, info: { remoteAddress } }
 }
 

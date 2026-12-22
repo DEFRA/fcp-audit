@@ -10,8 +10,8 @@
     "docker:build": "docker compose build",
     "docker:dev": "docker compose up",
     "git:pre-commit-hook": "npm run lint:fix",
-    "lint": "eslint . && prettier --check .",
-    "lint:fix": "eslint . --fix && prettier --log-level warn --write .",
+    "lint": "eslint . && npm run format:check",
+    "lint:fix": "eslint . --fix && npm run format",
     "postinstall": "npm run setup:husky",
     "server:debug": "node --inspect-brk --watch-path=./src ./src/index.js",
     "server:watch": "node --inspect --watch-path=./src ./src/index.js",
@@ -22,7 +22,11 @@
     "docker:test": "(mkdir -p -m 755 coverage 2>/dev/null || true) && docker compose -p fcp-audit-test down -v && docker compose -f compose.yml -f compose.test.yml run --build --rm fcp-audit",
     "docker:test:watch": "docker compose -p fcp-audit-test down -v && docker compose -f compose.yml -f compose.test.yml -f compose.test.watch.yml run --build --rm fcp-audit",
     "docker:test:proxy": "./scripts/test-proxy.sh",
-    "check:synthetic-ids": "sfd-id-check --staged"
+    "check:synthetic-ids": "sfd-id-check --staged",
+    "format": "prettier --log-level warn --write .",
+    "format:check": "prettier --check .",
+    "knip": "knip --treat-config-hints-as-errors",
+    "check": "npm run lint && npm run knip"
   },
   "author": "Defra DDTS",
   "contributors": [
@@ -45,7 +49,6 @@
     "@hapi/wreck": "18.1.2",
     "apiv": "1.4.1",
     "aws-embedded-metrics": "4.2.0",
-    "aws4": "1.13.2",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
     "hapi-pino": "13.0.0",
@@ -59,11 +62,13 @@
   },
   "devDependencies": {
     "@vitest/coverage-v8": "4.1.12",
-    "eslint": "9.29.0",
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint": "10.16.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
-    "neostandard": "0.12.1",
-    "prettier": "3.10.1",
+    "knip": "6.55.0",
+    "neostandard": "0.14.2",
+    "prettier": "3.10.2",
     "vitest": "4.1.12"
   },
   "overrides": {

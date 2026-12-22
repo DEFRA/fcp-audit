@@ -3,7 +3,7 @@ import { config } from '../../config/config.js'
 import { createServer } from '../../server.js'
 import { createLogger } from './logging/logger.js'
 
-async function startServer() {
+async function startServer () {
   let server
 
   try {

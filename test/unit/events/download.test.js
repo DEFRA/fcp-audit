@@ -28,7 +28,7 @@ vi.mock('../../../src/events/search.js', () => ({
 
 const { getDownloadStream } = await import('../../../src/events/download.js')
 
-function streamToString(stream) {
+function streamToString (stream) {
   return new Promise((resolve, reject) => {
     const chunks = []
     stream.on('data', (chunk) => chunks.push(chunk))
@@ -37,8 +37,8 @@ function streamToString(stream) {
   })
 }
 
-function makeObjectReadable(docs) {
-  const r = new Readable({ objectMode: true, read() {} })
+function makeObjectReadable (docs) {
+  const r = new Readable({ objectMode: true, read () {} })
   for (const doc of docs) {
     r.push(doc)
   }
