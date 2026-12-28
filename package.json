@@ -34,7 +34,7 @@
   ],
   "license": "OGL-UK-3.0",
   "dependencies": {
-    "@aws-sdk/client-sns": "3.1125.0",
+    "@aws-sdk/client-sns": "3.1194.0",
     "@aws-sdk/client-sqs": "3.1036.0",
     "@aws-sdk/credential-providers": "3.1036.0",
     "@defra/cdp-auditing": "0.6.2",
