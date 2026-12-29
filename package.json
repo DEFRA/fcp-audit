@@ -48,7 +48,7 @@
     "@hapi/vision": "7.0.3",
     "@hapi/wreck": "18.1.2",
     "apiv": "1.4.6",
-    "aws-embedded-metrics": "4.2.0",
+    "aws-embedded-metrics": "4.2.1",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
     "hapi-pino": "13.0.0",
