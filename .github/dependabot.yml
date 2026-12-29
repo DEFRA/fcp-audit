@@ -42,8 +42,18 @@ updates:
 
     versioning-strategy: increase
 
+    # cdp-build-action bumps the minor version by default; #patch makes
+    # dependency updates a patch release when squash-merged to main
+    commit-message:
+      prefix: '#patch build(deps)'
+      prefix-development: '#patch build(deps-dev)'
+
   - package-ecosystem: github-actions
     directory: /
+
+    # See the npm entry above
+    commit-message:
+      prefix: '#patch build(deps)'
 
     schedule:
       interval: weekly
